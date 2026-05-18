@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Contact — C &amp; C Business System</title>
+<meta name="description" content="Call C & C Business System at (213) 389-3896. Located at 1738 S Vermont Ave, Los Angeles, CA 90006. Open today — closes 6PM."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;}
+:root{
+  --bg:#060C0A;
+  --text:#ECF4EE;
+  --muted:rgba(236,244,238,.55);
+  --muted2:rgba(236,244,238,.32);
+  --border:rgba(255,255,255,.07);
+  --border-hi:rgba(255,255,255,.14);
+  --accent:#00D26A;
+  --accent-rgb:0,210,106;
+  --accent-dark:#00A554;
+  --accent-light:#6CFFAE;
+  --head:'Syne',sans-serif;
+  --body:'Inter',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+body{background:var(--bg);color:var(--text);font-family:var(--body);overflow-x:hidden;cursor:none;-webkit-font-smoothing:antialiased;}
+::-webkit-scrollbar{width:0;}
+a,button,.hamburger{cursor:none;}
+.bg-grad{position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 0%,rgba(0,210,106,.10),transparent 55%),radial-gradient(ellipse at 0% 80%,rgba(108,255,174,.05),transparent 50%),#060C0A;}
+.bg-grid{position:fixed;inset:0;z-index:-1;background-image:linear-gradient(rgba(108,255,174,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(108,255,174,.04) 1px,transparent 1px);background-size:62px 62px;mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 75%);}
+.scanlines{position:fixed;inset:0;z-index:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(108,255,174,.018) 3px,rgba(108,255,174,.018) 4px);}
+.c-dot{position:fixed;left:0;top:0;width:5px;height:5px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:10000;will-change:transform;box-shadow:0 0 10px var(--accent);}
+.c-frame{position:fixed;left:0;top:0;width:26px;height:26px;pointer-events:none;z-index:9999;will-change:transform;transition:width .18s,height .18s;}
+.c-frame-tl,.c-frame-tr,.c-frame-bl,.c-frame-br{position:absolute;width:8px;height:8px;border-color:rgba(108,255,174,.55);border-style:solid;transition:width .18s,height .18s,border-color .18s,transform .18s;}
+.c-frame-tl{top:0;left:0;border-width:1.5px 0 0 1.5px;}
+.c-frame-tr{top:0;right:0;border-width:1.5px 1.5px 0 0;}
+.c-frame-bl{bottom:0;left:0;border-width:0 0 1.5px 1.5px;}
+.c-frame-br{bottom:0;right:0;border-width:0 1.5px 1.5px 0;}
+.c-frame.hover{width:44px;height:44px;}
+.c-frame.hover .c-frame-tl,.c-frame.hover .c-frame-tr,.c-frame.hover .c-frame-bl,.c-frame.hover .c-frame-br{width:13px;height:13px;border-color:#fff;}
+.c-frame.hover .c-frame-tl{transform:translate(-2px,-2px);}
+.c-frame.hover .c-frame-tr{transform:translate(2px,-2px);}
+.c-frame.hover .c-frame-bl{transform:translate(-2px,2px);}
+.c-frame.hover .c-frame-br{transform:translate(2px,2px);}
+#nav{position:fixed;inset:0 0 auto;z-index:200;padding:1.75rem 0;transition:padding .3s,background .3s;}
+#nav.scrolled{padding:1.05rem 0;background:rgba(6,12,10,.86);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.nav-inner{max-width:1180px;margin:0 auto;padding:0 2.5rem;display:flex;align-items:center;gap:2rem;}
+.logo{font-family:var(--head);font-size:1.15rem;font-weight:800;color:var(--text);text-decoration:none;letter-spacing:-.02em;display:flex;align-items:center;gap:.6rem;}
+.logo-mark{width:28px;height:28px;border-radius:7px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:900;color:#031;letter-spacing:-.05em;box-shadow:0 0 18px rgba(0,210,106,.35);}
+.rec-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:.4rem;box-shadow:0 0 8px var(--accent);animation:rec 1.8s ease-in-out infinite;}
+@keyframes rec{0%,100%{opacity:1;}50%{opacity:.22;}}
+.nav-links{display:flex;gap:2.25rem;margin-left:auto;}
+.nav-links a{color:rgba(236,244,238,.5);text-decoration:none;font-size:.85rem;font-weight:500;transition:color .18s;}
+.nav-links a:hover,.nav-links a.active{color:var(--text);}
+.btn-nav{display:inline-flex;align-items:center;gap:.4rem;padding:.6rem 1.2rem;border-radius:8px;font-size:.84rem;font-weight:600;text-decoration:none;border:1px solid var(--border-hi);color:var(--text);background:transparent;transition:all .18s;}
+.btn-nav:hover{background:var(--accent);border-color:var(--accent);color:#031;}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:4px;}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--text);transition:all .22s;}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+.mobile-menu{display:none;position:fixed;inset:0;z-index:190;background:rgba(6,12,10,.97);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{font-family:var(--head);font-size:1.7rem;font-weight:700;color:rgba(236,244,238,.55);text-decoration:none;}
+.mobile-menu a:hover{color:var(--text);}
+@media(max-width:900px){.nav-links,.btn-nav{display:none;}.hamburger{display:flex;margin-left:auto;}}
+.btn{display:inline-flex;align-items:center;gap:.55rem;padding:.95rem 1.85rem;border-radius:8px;font-family:var(--body);font-size:.92rem;font-weight:600;text-decoration:none;transition:all .2s;border:none;white-space:nowrap;}
+.btn-primary{background:var(--accent);color:#031;}
+.btn-primary:hover{background:var(--accent-dark);transform:translateY(-1px);box-shadow:0 10px 32px rgba(0,210,106,.42);}
+.btn-ghost{background:rgba(255,255,255,.10);color:#fff;border:1px solid rgba(255,255,255,.26);}
+.btn-ghost:hover{background:rgba(255,255,255,.20);border-color:rgba(255,255,255,.44);}
+.btn-lg{padding:1.05rem 2.05rem;font-size:.98rem;}
+.eye{display:inline-flex;align-items:center;gap:.65rem;font-family:var(--mono);font-size:.66rem;font-weight:500;letter-spacing:.22em;color:rgba(0,210,106,.78);text-transform:uppercase;margin-bottom:1.6rem;}
+.eye::before{content:'';width:22px;height:1px;background:rgba(0,210,106,.5);}
+.page-hero{padding:11rem 2.5rem 3rem;position:relative;z-index:2;}
+.page-hero-inner{max-width:1180px;margin:0 auto;}
+h1.page-h{font-family:var(--head);font-size:clamp(2.6rem,6.4vw,5.4rem);font-weight:800;line-height:.98;letter-spacing:-.035em;margin-bottom:1.4rem;}
+h1.page-h .em{color:var(--accent-light);}
+.page-sub{font-size:1.05rem;color:rgba(236,244,238,.7);max-width:680px;line-height:1.7;}
+.contact-grid{padding:2rem 2.5rem 5rem;position:relative;z-index:2;}
+.contact-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr;gap:2.5rem;align-items:start;}
+.contact-card{background:rgba(8,16,12,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:18px;padding:2.6rem;}
+.contact-card.hero-card{border-color:rgba(0,210,106,.28);background:linear-gradient(135deg,rgba(0,210,106,.10),rgba(8,16,12,.85));}
+.contact-card h3{font-family:var(--head);font-size:1.8rem;font-weight:700;letter-spacing:-.02em;margin-bottom:1rem;}
+.contact-card h3 .em{color:var(--accent-light);}
+.tel-big{display:block;font-family:var(--head);font-size:clamp(2rem,5vw,3.2rem);font-weight:800;color:var(--accent-light);text-decoration:none;letter-spacing:-.025em;margin:.4rem 0 .8rem;transition:text-shadow .2s;}
+.tel-big:hover{text-shadow:0 0 24px rgba(108,255,174,.45);}
+.contact-card p{color:rgba(236,244,238,.66);line-height:1.7;font-size:.95rem;margin-bottom:1rem;}
+.contact-card .actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.4rem;}
+.kv{display:flex;justify-content:space-between;padding:.8rem 0;border-bottom:1px solid var(--border);font-size:.88rem;align-items:center;}
+.kv:last-child{border-bottom:none;}
+.kv .k{font-family:var(--mono);font-size:.68rem;letter-spacing:.18em;color:rgba(108,255,174,.65);text-transform:uppercase;}
+.kv .v{color:rgba(236,244,238,.85);}
+.kv .v.today{color:var(--accent-light);font-weight:600;}
+.kv .v.closed{color:rgba(236,244,238,.4);}
+.addr-card .addr{font-family:var(--head);font-size:1.4rem;font-weight:700;color:var(--text);line-height:1.3;letter-spacing:-.01em;margin-bottom:.4rem;}
+.addr-card .addr-sub{font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;color:rgba(236,244,238,.5);margin-bottom:1.4rem;}
+@media(max-width:900px){.contact-inner{grid-template-columns:1fr;}}
+.map-section{padding:2rem 2.5rem 5rem;position:relative;z-index:2;}
+.map-inner{max-width:1180px;margin:0 auto;}
+.map-wrap{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--border);background:rgba(8,16,12,.5);height:380px;}
+.map-wrap iframe{width:100%;height:100%;border:0;filter:invert(.9) hue-rotate(120deg) saturate(.6) brightness(.9);}
+.map-wrap::after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 80px rgba(6,12,10,.5);border-radius:18px;}
+footer{position:relative;z-index:5;background:#020403;padding:4rem 0 2.5rem;border-top:1px solid var(--border);margin-top:5rem;}
+.footer-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:2.5rem;gap:2rem;max-width:1180px;margin:0 auto;padding:0 2.5rem;}
+.footer-logo{font-family:var(--head);font-size:1.1rem;font-weight:800;color:#fff;text-decoration:none;display:flex;align-items:center;gap:.5rem;margin-bottom:.7rem;}
+.footer-logo-mark{width:24px;height:24px;border-radius:7px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:.66rem;font-weight:900;color:#031;}
+.footer-tagline{color:rgba(255,255,255,.32);font-size:.82rem;line-height:1.65;max-width:300px;}
+.footer-links{display:flex;gap:2.5rem;align-items:center;}
+.footer-links a{color:rgba(255,255,255,.32);text-decoration:none;font-size:.85rem;transition:color .18s;}
+.footer-links a:hover{color:#fff;}
+.footer-bottom{border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;max-width:1180px;margin:0 auto;padding:1.6rem 2.5rem 0;}
+.footer-bottom p,.footer-bottom a{color:rgba(255,255,255,.24);font-size:.74rem;text-decoration:none;font-family:var(--mono);letter-spacing:.08em;}
+.footer-bottom a:hover{color:#fff;}
+@media(max-width:900px){.footer-row{flex-direction:column;}.footer-links{flex-wrap:wrap;gap:1.4rem;}}
+</style>
+</head>
+<body>
+
+<div class="bg-grad"></div>
+<div class="bg-grid"></div>
+<div class="scanlines"></div>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><span class="logo-mark">C&amp;C</span><span><span class="rec-dot"></span>C&amp;C.system</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="how-it-works.html">How It Works</a>
+      <a href="contact.html" class="active">Contact</a>
+    </div>
+    <a href="tel:2133893896" class="btn-nav">Call (213) 389-3896</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="services.html">Services</a>
+  <a href="how-it-works.html">How It Works</a>
+  <a href="contact.html">Contact</a>
+  <a href="tel:2133893896" style="color:var(--accent-light);">Call (213) 389-3896</a>
+</div>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="eye">REC · Pico-Union · Los Angeles</div>
+    <h1 class="page-h">Phone is <span class="em">the fastest way.</span></h1>
+    <p class="page-sub">We answer the phone. We give real ballparks. Most calls take five to ten minutes and end with a quote and a date.</p>
+  </div>
+</section>
+
+<section class="contact-grid">
+  <div class="contact-inner">
+    <div class="contact-card hero-card">
+      <div class="eye">Direct line</div>
+      <a href="tel:2133893896" class="tel-big">(213) 389-3896</a>
+      <p>Tell us the address, how many cameras you're thinking, and roughly when you'd like it installed. We'll give a real ballpark for the 4-channel package on the phone.</p>
+      <div class="actions">
+        <a href="tel:2133893896" class="btn btn-primary">Call Now →</a>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=1738%20S%20Vermont%20Ave%2C%20Los%20Angeles%2C%20CA%2090006" target="_blank" rel="noopener" class="btn btn-ghost">Get Directions</a>
+      </div>
+    </div>
+
+    <div class="contact-card addr-card">
+      <div class="eye">Shop</div>
+      <div class="addr">1738 S Vermont Ave<br/>Los Angeles, CA 90006</div>
+      <div class="addr-sub">PICO-UNION · LA · USA</div>
+      <div class="kv"><span class="k">Mon</span><span class="v">9:00am – 6:00pm</span></div>
+      <div class="kv"><span class="k">Tue</span><span class="v today">9:00am – 6:00pm · Open today</span></div>
+      <div class="kv"><span class="k">Wed</span><span class="v">9:00am – 6:00pm</span></div>
+      <div class="kv"><span class="k">Thu</span><span class="v">9:00am – 6:00pm</span></div>
+      <div class="kv"><span class="k">Fri</span><span class="v">9:00am – 6:00pm</span></div>
+      <div class="kv"><span class="k">Sat</span><span class="v">9:00am – 4:00pm</span></div>
+      <div class="kv"><span class="k">Sun</span><span class="v closed">Closed</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="map-section">
+  <div class="map-inner">
+    <div class="map-wrap">
+      <iframe loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=1738+S+Vermont+Ave,+Los+Angeles,+CA+90006&output=embed" title="C &amp; C Business System on Google Maps"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-row">
+    <div>
+      <a href="index.html" class="footer-logo"><span class="footer-logo-mark">C&amp;C</span>C&amp;C Business System</a>
+      <p class="footer-tagline">Security system supplier · Los Angeles · 4-channel Full HD DVR packages, Made in Korea. Install, maintenance, and remote viewing setup.</p>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="how-it-works.html">How It Works</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 C &amp; C Business System · 1738 S Vermont Ave, LA 90006</p>
+    <a href="tel:2133893896">(213) 389-3896</a>
+  </div>
+</footer>
+
+<div class="c-dot" id="cdot"></div>
+<div class="c-frame" id="cframe">
+  <div class="c-frame-tl"></div><div class="c-frame-tr"></div>
+  <div class="c-frame-bl"></div><div class="c-frame-br"></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var dot=document.getElementById('cdot'),frame=document.getElementById('cframe');
+document.addEventListener('mousemove',function(e){
+  var t='translate(calc('+e.clientX+'px - 50%),calc('+e.clientY+'px - 50%))';
+  dot.style.transform=t;frame.style.transform=t;
+},{passive:true});
+function bindHover(el){
+  el.addEventListener('mouseenter',function(){frame.classList.add('hover');});
+  el.addEventListener('mouseleave',function(){frame.classList.remove('hover');});
+}
+var hovers=document.querySelectorAll('a,button');
+for(var hi=0;hi<hovers.length;hi++)bindHover(hovers[hi]);
+document.addEventListener('mouseleave',function(){dot.style.opacity='0';frame.style.opacity='0';});
+document.addEventListener('mouseenter',function(){dot.style.opacity='1';frame.style.opacity='1';});
+window.addEventListener('scroll',function(){
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);
+},{passive:true});
+var hb=document.getElementById('hamburger'),mm=document.getElementById('mobile-menu');
+hb.addEventListener('click',function(){
+  var o=mm.classList.toggle('open');
+  hb.classList.toggle('open',o);
+  document.body.style.overflow=o?'hidden':'';
+});
+var mLinks=mm.querySelectorAll('a');
+for(var mi=0;mi<mLinks.length;mi++){
+  mLinks[mi].addEventListener('click',function(){
+    mm.classList.remove('open');
+    hb.classList.remove('open');
+    document.body.style.overflow='';
+  });
+}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Bike Repair — Bicycle Kitchen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+  :root{--bg:#FAFAF8;--bg2:#F2F0EB;--text:#1A1A18;--muted:#6B6B60;--muted2:#A8A89A;--accent:#D4501A;--accent2:#2B6B3E;--border:#E2E0D8;--head:'Space Grotesk',sans-serif;--body:'Inter',sans-serif;}
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.6;}
+  a{color:inherit;text-decoration:none;}
+  #nav{position:fixed;inset:0 0 auto;z-index:200;background:rgba(250,250,248,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);}
+  .nav-inner{max-width:1140px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .logo{display:flex;align-items:center;gap:.75rem;font-family:var(--head);font-size:1.1rem;font-weight:700;}
+  .logo-mark{width:36px;height:36px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .logo-mark svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;}
+  .nav-links{display:flex;align-items:center;gap:2rem;}
+  .nav-links a{font-size:.875rem;font-weight:500;color:var(--muted);transition:color .2s;}
+  .nav-links a:hover,.nav-links a.active{color:var(--text);}
+  .nav-cta{background:var(--accent);color:#fff!important;padding:.5rem 1.25rem;border-radius:6px;font-weight:600!important;}
+  .nav-mobile-btn{display:none;background:none;border:none;cursor:pointer;padding:.25rem;}
+  .nav-mobile-btn span{display:block;width:22px;height:2px;background:var(--text);margin:4px 0;}
+  @media(max-width:768px){.nav-links{display:none;position:fixed;inset:64px 0 0;background:var(--bg);flex-direction:column;align-items:flex-start;padding:2rem;gap:1.5rem;border-top:1px solid var(--border);}.nav-links.open{display:flex;}.nav-mobile-btn{display:block;}}
+
+  .page-hero{padding:8rem 2rem 4rem;max-width:760px;margin:0 auto;text-align:center;}
+  .page-tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:.75rem;background:rgba(212,80,26,.08);padding:.35rem .75rem;border-radius:4px;}
+  h1{font-family:var(--head);font-size:clamp(2.2rem,4vw,3.2rem);font-weight:700;letter-spacing:-.02em;margin-bottom:1rem;}
+  .page-hero p{font-size:1.05rem;color:var(--muted);line-height:1.75;}
+
+  section{padding:4rem 2rem;}
+  .inner{max-width:1140px;margin:0 auto;}
+  .section-tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:.75rem;}
+  .section-title{font-family:var(--head);font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;letter-spacing:-.02em;margin-bottom:1rem;}
+
+  .hours-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2.5rem;}
+  @media(max-width:600px){.hours-grid{grid-template-columns:1fr;}}
+  .hours-card{background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+  .hours-card-head{background:var(--accent);color:#fff;padding:1.25rem 1.5rem;}
+  .hours-card-head h3{font-family:var(--head);font-size:1rem;font-weight:700;}
+  .hours-card-head p{font-size:.82rem;opacity:.85;margin-top:.2rem;}
+  .hours-row{display:flex;justify-content:space-between;padding:.85rem 1.5rem;border-bottom:1px solid var(--border);font-size:.9rem;}
+  .hours-row:last-child{border-bottom:none;}
+  .hours-row .day{font-weight:500;}
+  .hours-row .time{color:var(--muted);}
+  .closed{color:var(--muted2)!important;}
+
+  .open-banner{background:rgba(43,107,62,.08);border:1px solid rgba(43,107,62,.2);border-radius:12px;padding:1.25rem 1.5rem;display:flex;align-items:center;gap:1rem;margin-top:2rem;}
+  .open-dot{width:10px;height:10px;border-radius:50%;background:#2B6B3E;flex-shrink:0;animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+  .open-banner p{font-size:.9rem;color:#1A3D28;font-weight:500;}
+
+  .how-list{display:flex;flex-direction:column;gap:1.25rem;margin-top:2.5rem;max-width:680px;}
+  .how-item{display:flex;gap:1.25rem;align-items:flex-start;}
+  .how-num{width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;font-family:var(--head);font-weight:700;font-size:.9rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .how-item h4{font-family:var(--head);font-size:.95rem;font-weight:600;margin-bottom:.3rem;}
+  .how-item p{font-size:.875rem;color:var(--muted);}
+
+  .pricing-note{background:var(--bg2);border-radius:12px;padding:1.5rem;margin-top:2.5rem;border:1px solid var(--border);}
+  .pricing-note h3{font-family:var(--head);font-size:1rem;font-weight:700;margin-bottom:.5rem;}
+  .pricing-note p{font-size:.875rem;color:var(--muted);line-height:1.65;}
+
+  footer{background:var(--text);color:rgba(255,255,255,.7);padding:3rem 2rem 2rem;}
+  .footer-inner{max-width:1140px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+  .footer-logo{font-family:var(--head);font-weight:700;color:#fff;}
+  .footer-links{display:flex;gap:1.5rem;}
+  .footer-links a{font-size:.82rem;color:rgba(255,255,255,.5);transition:color .2s;}
+  .footer-links a:hover{color:#fff;}
+  .footer-copy{font-size:.78rem;width:100%;border-top:1px solid rgba(255,255,255,.08);padding-top:1.25rem;margin-top:.5rem;}
+  </style>
+</head>
+<body>
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-mark"><svg viewBox="0 0 24 24"><circle cx="5" cy="17" r="3"/><circle cx="19" cy="17" r="3"/><path d="M5 17l5-10 4 6 2-3 3 7"/></svg></span>
+      Bicycle Kitchen
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="about.html">About</a>
+      <a href="repair.html" class="active">Bike Repair</a>
+      <a href="events.html">Events</a>
+      <a href="programs.html">Programs</a>
+      <a href="support.html">Support Us</a>
+      <a href="contact.html" class="nav-cta">Visit Us</a>
+    </div>
+    <button class="nav-mobile-btn" id="mobileBtn"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-tag">Drop-in Repair</div>
+  <h1>Bring your bike.<br>We'll teach you the rest.</h1>
+  <p>No appointment needed. Walk in during any open shift with your bike and a volunteer will work alongside you to diagnose and fix the problem.</p>
+</div>
+
+<section>
+  <div class="inner">
+    <div class="open-banner">
+      <div class="open-dot"></div>
+      <p>We're open today · Saturday 12:00 – 4:00 PM · Walk-ins welcome, no appointment needed</p>
+    </div>
+    <div class="hours-grid">
+      <div class="hours-card">
+        <div class="hours-card-head"><h3>Regular Weekly Hours</h3><p>Open every week, year-round</p></div>
+        <div class="hours-row"><span class="day">Tuesday</span><span class="time">6:00 – 9:00 PM</span></div>
+        <div class="hours-row"><span class="day">Wednesday</span><span class="time closed">Closed</span></div>
+        <div class="hours-row"><span class="day">Thursday</span><span class="time">6:00 – 9:00 PM</span></div>
+        <div class="hours-row"><span class="day">Saturday</span><span class="time">12:00 – 4:00 PM</span></div>
+        <div class="hours-row"><span class="day">Sunday</span><span class="time">12:00 – 4:00 PM</span></div>
+      </div>
+      <div class="hours-card">
+        <div class="hours-card-head" style="background:var(--text);"><h3>Location</h3><p>Hollywood, Los Angeles</p></div>
+        <div class="hours-row"><span class="day">Address</span><span class="time">4966 Hollywood Blvd</span></div>
+        <div class="hours-row"><span class="day">City</span><span class="time">Los Angeles, CA 90027</span></div>
+        <div class="hours-row"><span class="day">Parking</span><span class="time">Street parking available</span></div>
+        <div class="hours-row"><span class="day">Transit</span><span class="time">Metro Line 180/181</span></div>
+        <div class="hours-row"><span class="day">Phone</span><span class="time">(323) 555-0190</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--bg2);padding:4rem 2rem;">
+  <div class="inner">
+    <div class="section-tag">How It Works</div>
+    <h2 class="section-title">What to expect on your first visit</h2>
+    <div class="how-list">
+      <div class="how-item"><div class="how-num">1</div><div><h4>Walk in with your bike</h4><p>No appointment needed. Just show up during open hours with your bike and we'll get started.</p></div></div>
+      <div class="how-item"><div class="how-num">2</div><div><h4>Get matched with a volunteer</h4><p>A volunteer mechanic will greet you, ask about the issue, and help you diagnose what needs fixing.</p></div></div>
+      <div class="how-item"><div class="how-num">3</div><div><h4>You do the work — we guide you</h4><p>This is the Bicycle Kitchen way. We put the tools in your hands and teach you as you go.</p></div></div>
+      <div class="how-item"><div class="how-num">4</div><div><h4>Pay what you can</h4><p>We operate on a sliding scale. Suggested donation is $10–$20 per visit. No one turned away.</p></div></div>
+    </div>
+    <div class="pricing-note">
+      <h3>Sliding Scale Pricing</h3>
+      <p>We never turn anyone away for lack of funds. Our suggested donation is $10–$20 per repair session. Parts cost extra at a fair community price. If you genuinely can't afford it, just tell a volunteer — we'll figure it out together.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">🚲 Bicycle Kitchen</div>
+    <div class="footer-links">
+      <a href="index.html">Home</a><a href="about.html">About</a><a href="events.html">Events</a><a href="support.html">Support</a><a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-copy">© 2026 Bicycle Kitchen · 4966 Hollywood Blvd, Los Angeles, CA 90027 · A 501(c)(3) nonprofit</div>
+  </div>
+</footer>
+<script>document.getElementById('mobileBtn').addEventListener('click',function(){document.getElementById('navLinks').classList.toggle('open');});</script>
+</body>
+</html>

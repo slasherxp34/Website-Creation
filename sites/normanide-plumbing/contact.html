@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Contact — Normandie Emergency Plumbers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --accent: #1BA3CC;
+  --head: 'Syne', sans-serif;
+  --body: 'Inter', sans-serif;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+body { background: #0B2436; color: #fff; font-family: var(--body); overflow-x: hidden; cursor: none; }
+::-webkit-scrollbar { width: 0; }
+
+#beach-photo {
+  position: fixed; inset: 0; z-index: -1;
+  background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=2000&auto=format&fit=crop&q=85');
+  background-size: cover;
+  background-position: center 55%;
+}
+#beach-overlay {
+  position: fixed; inset: 0; z-index: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(5,20,40,0.28) 0%,
+    rgba(5,20,40,0.12) 35%,
+    rgba(0,15,35,0.32) 65%,
+    rgba(0,8,25,0.62) 100%
+  );
+}
+#ocean-video {
+  position: fixed; inset: 0; z-index: 0;
+  width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transition: opacity 1.4s ease;
+  will-change: transform;
+}
+#ocean-video.ready { opacity: 1; }
+#sun-glow {
+  position: fixed; top: 12%; left: 72%; z-index: 1;
+  width: 420px; height: 420px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,220,100,0.22) 0%, rgba(255,180,50,0.10) 40%, transparent 70%);
+  pointer-events: none; will-change: transform;
+  transform: translate(-50%, -50%);
+}
+.vignette { position: fixed; inset: 0; z-index: 2; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 55%, transparent 40%, rgba(0,8,22,.32) 100%); }
+
+/* Cursor */
+.c-dot { position: fixed; left: 0; top: 0; width: 4px; height: 4px; background: var(--accent);
+  border-radius: 50%; pointer-events: none; z-index: 10000; will-change: transform; }
+.c-frame { position: fixed; left: 0; top: 0; width: 26px; height: 26px; pointer-events: none;
+  z-index: 9999; will-change: transform; transition: width .18s, height .18s; }
+.c-frame-tl, .c-frame-tr, .c-frame-bl, .c-frame-br { position: absolute; width: 8px; height: 8px;
+  border-color: rgba(255,255,255,.5); border-style: solid;
+  transition: width .18s, height .18s, border-color .18s, transform .18s; }
+.c-frame-tl { top: 0; left: 0; border-width: 1.5px 0 0 1.5px; }
+.c-frame-tr { top: 0; right: 0; border-width: 1.5px 1.5px 0 0; }
+.c-frame-bl { bottom: 0; left: 0; border-width: 0 0 1.5px 1.5px; }
+.c-frame-br { bottom: 0; right: 0; border-width: 0 1.5px 1.5px 0; }
+.c-frame.hover { width: 44px; height: 44px; }
+.c-frame.hover .c-frame-tl, .c-frame.hover .c-frame-tr,
+.c-frame.hover .c-frame-bl, .c-frame.hover .c-frame-br { width: 13px; height: 13px; border-color: #fff; }
+.c-frame.hover .c-frame-tl { transform: translate(-2px,-2px); }
+.c-frame.hover .c-frame-tr { transform: translate(2px,-2px); }
+.c-frame.hover .c-frame-bl { transform: translate(-2px,2px); }
+.c-frame.hover .c-frame-br { transform: translate(2px,2px); }
+
+/* Nav */
+#nav { position: fixed; inset: 0 0 auto; z-index: 200; padding: 1.75rem 0; transition: padding .3s, background .3s; }
+#nav.scrolled { padding: 1.1rem 0; background: rgba(0,18,38,0.82); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.1); }
+.nav-inner { max-width: 1180px; margin: 0 auto; padding: 0 2.5rem; display: flex; align-items: center; gap: 2rem; }
+.logo { font-family: var(--head); font-size: 1.2rem; font-weight: 800; color: #fff; text-decoration: none;
+  letter-spacing: -.02em; flex-shrink: 0; display: flex; align-items: center; gap: .55rem; }
+.logo-mark { width: 28px; height: 28px; border-radius: 7px; background: var(--accent);
+  display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 900; color: #fff; }
+.nav-links { display: flex; gap: 2.5rem; margin-left: auto; }
+.nav-links a { color: rgba(255,255,255,0.55); text-decoration: none; font-size: .875rem; font-weight: 500; transition: color .18s; }
+.nav-links a:hover, .nav-links a.active { color: #fff; }
+.btn-nav { display: inline-flex; align-items: center; padding: .6rem 1.25rem; border-radius: 8px;
+  font-size: .85rem; font-weight: 600; text-decoration: none; cursor: none;
+  border: 1px solid rgba(255,255,255,0.28); color: #fff; background: transparent; transition: all .18s; }
+.btn-nav:hover { background: var(--accent); border-color: var(--accent); }
+.hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: none; padding: 4px; }
+.hamburger span { display: block; width: 22px; height: 1.5px; background: #fff; transition: all .22s; }
+.hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+.mobile-menu { display: none; position: fixed; inset: 0; z-index: 190;
+  background: rgba(0,15,35,.96); backdrop-filter: blur(24px);
+  flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem; padding: 2rem; }
+.mobile-menu.open { display: flex; }
+.mobile-menu a { font-family: var(--head); font-size: 1.8rem; font-weight: 700; color: rgba(255,255,255,.55);
+  text-decoration: none; transition: color .18s; }
+.mobile-menu a:hover { color: #fff; }
+.mobile-menu .btn { font-size: 1rem; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; gap: .5rem; padding: .9rem 1.75rem;
+  border-radius: 8px; font-family: var(--body); font-size: .9rem; font-weight: 600;
+  text-decoration: none; transition: all .2s; cursor: none; border: none; white-space: nowrap; }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: #1488AB; transform: translateY(-1px); box-shadow: 0 8px 28px rgba(27,163,204,.4); }
+.btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.28); backdrop-filter: blur(8px); }
+.btn-ghost:hover { background: rgba(255,255,255,0.22); border-color: rgba(255,255,255,0.45); }
+.btn-lg { padding: 1rem 2rem; font-size: .95rem; }
+
+/* Eye label */
+.eye { display: inline-flex; align-items: center; gap: .65rem; font-size: .68rem; font-weight: 700;
+  letter-spacing: .18em; color: rgba(255,255,255,0.65); text-transform: uppercase; margin-bottom: 1.75rem; }
+.eye::before { content: ''; width: 22px; height: 1px; background: rgba(255,255,255,0.35); }
+
+/* Content */
+.container { position: relative; z-index: 3; max-width: 1180px; margin: 0 auto; padding: 0 2.5rem; }
+.page-hero { position: relative; z-index: 3; padding: 11rem 0 5rem; }
+.page-hero h1 { font-family: var(--head); font-size: clamp(2.6rem, 5vw, 4.2rem); font-weight: 800;
+  line-height: 1.06; letter-spacing: -.04em; margin-bottom: 1.25rem;
+  color: #fff; text-shadow: 0 2px 20px rgba(0,0,0,0.25); }
+.page-hero h1 em { font-style: normal; color: #5CE0EE; }
+.page-hero p { color: rgba(255,255,255,0.78); font-size: 1.05rem; line-height: 1.8; max-width: 520px; }
+.content-section { position: relative; z-index: 3; padding: 2rem 0 6rem; }
+
+/* Contact cards - frosted glass */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+.contact-card { background: rgba(255,255,255,0.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.5); border-radius: 14px; padding: 2.75rem; transition: background .2s; }
+.contact-card:hover { background: rgba(255,255,255,0.96); }
+.contact-card.full { grid-column: 1 / -1; }
+.contact-label { font-size: .68rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+  color: rgba(27,163,204,.7); margin-bottom: 1rem; }
+.contact-main { font-family: var(--head); font-size: 1.5rem; font-weight: 700; margin-bottom: .5rem; color: #081B2B; }
+.contact-main a { color: #081B2B; text-decoration: none; transition: color .18s; }
+.contact-main a:hover { color: var(--accent); }
+.contact-sub { color: #3A6275; font-size: .88rem; line-height: 1.65; }
+.contact-sub a { color: #3A6275; text-decoration: none; transition: color .18s; }
+.contact-sub a:hover { color: #081B2B; }
+
+/* Call CTA inside card */
+.card-call-btn { display: inline-flex; align-items: center; gap: .5rem; padding: .75rem 1.5rem;
+  border-radius: 8px; background: var(--accent); color: #fff; font-family: var(--body); font-size: .88rem;
+  font-weight: 600; text-decoration: none; transition: all .2s; margin-top: 1.5rem; cursor: none; }
+.card-call-btn:hover { background: #1488AB; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(27,163,204,.35); }
+
+/* Hours table */
+.hours-table { width: 100%; border-collapse: collapse; margin-top: .5rem; }
+.hours-table tr { border-bottom: 1px solid rgba(8,27,43,.08); }
+.hours-table tr:last-child { border-bottom: none; }
+.hours-table td { padding: .65rem 0; font-size: .88rem; color: #081B2B; }
+.hours-table td:last-child { text-align: right; color: #3A6275; }
+.open-badge { display: inline-flex; align-items: center; gap: .4rem; font-size: .7rem; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase; color: #1A8A4A; }
+.open-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #1A8A4A; box-shadow: 0 0 6px rgba(26,138,74,.4); }
+
+/* Stars */
+.stars-row { display: flex; align-items: center; gap: .75rem; margin-top: .75rem; }
+.stars-big { font-size: 1.4rem; color: #E8A000; letter-spacing: .04em; }
+.stars-label { font-size: .82rem; color: #3A6275; }
+
+/* Map placeholder */
+.map-wrap { margin-top: 1.25rem; border-radius: 10px; overflow: hidden; height: 220px;
+  background: rgba(27,163,204,.06); border: 1px solid rgba(27,163,204,.15);
+  display: flex; align-items: center; justify-content: center; flex-direction: column; gap: .75rem; }
+.map-wrap svg { opacity: .45; }
+.map-address { font-size: .82rem; color: #3A6275; text-align: center; line-height: 1.5; }
+.map-link { font-size: .78rem; color: rgba(27,163,204,.8); text-decoration: none;
+  display: inline-flex; align-items: center; gap: .3rem; transition: color .18s; cursor: none; }
+.map-link:hover { color: var(--accent); }
+
+/* CTA section */
+.cta-section { position: relative; z-index: 3; padding: 2rem 0 8rem; }
+.cta-wrap { background: rgba(255,255,255,0.88); border: 1px solid rgba(255,255,255,0.5);
+  border-radius: 18px; padding: 5rem; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); text-align: center; }
+.cta-wrap h2 { font-family: var(--head); font-size: clamp(2rem, 4vw, 3rem); font-weight: 800;
+  letter-spacing: -.04em; margin-bottom: 1rem; color: #081B2B; }
+.cta-wrap h2 em { font-style: normal; color: var(--accent); }
+.cta-wrap p { color: #3A6275; font-size: 1rem; line-height: 1.8; max-width: 460px; margin: 0 auto 2.5rem; }
+.cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.cta-wrap .btn-ghost-dark { background: rgba(8,27,43,0.08); color: #081B2B; border: 1px solid rgba(8,27,43,0.2);
+  display: inline-flex; align-items: center; gap: .5rem; padding: 1rem 2rem; border-radius: 8px;
+  font-family: var(--body); font-size: .95rem; font-weight: 600; text-decoration: none; transition: all .2s; cursor: none; }
+.cta-wrap .btn-ghost-dark:hover { background: rgba(8,27,43,0.15); }
+.cta-eye { color: rgba(27,163,204,.8) !important; }
+.cta-eye::before { background: rgba(27,163,204,.4) !important; }
+
+/* Footer */
+footer { position: relative; z-index: 3; background: rgba(0,10,25,0.92); backdrop-filter: blur(20px);
+  padding: 4rem 0 3rem; border-top: 1px solid rgba(255,255,255,0.08); }
+.footer-row { display: flex; justify-content: space-between; align-items: flex-start;
+  margin-bottom: 3rem; gap: 2rem; max-width: 1180px; margin-left: auto; margin-right: auto; padding: 0 2.5rem; }
+.footer-logo { font-family: var(--head); font-size: 1.15rem; font-weight: 800; color: #fff;
+  text-decoration: none; display: flex; align-items: center; gap: .5rem; margin-bottom: .65rem; }
+.footer-logo-mark { width: 24px; height: 24px; border-radius: 6px; background: var(--accent);
+  display: flex; align-items: center; justify-content: center; font-size: .68rem; font-weight: 900; color: #fff; }
+.footer-tagline { color: rgba(255,255,255,.38); font-size: .82rem; line-height: 1.6; }
+.footer-links { display: flex; gap: 2.5rem; align-items: center; }
+.footer-links a { color: rgba(255,255,255,.32); text-decoration: none; font-size: .85rem; transition: color .18s; }
+.footer-links a:hover { color: #fff; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding-top: 1.75rem; display: flex;
+  justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+  max-width: 1180px; margin: 0 auto; padding-left: 2.5rem; padding-right: 2.5rem; }
+.footer-bottom p, .footer-bottom a { color: rgba(255,255,255,.22); font-size: .75rem; text-decoration: none; transition: color .18s; }
+.footer-bottom a:hover { color: rgba(255,255,255,.7); }
+
+@media (max-width: 900px) {
+  .contact-grid { grid-template-columns: 1fr; }
+  .contact-card.full { grid-column: 1; }
+  .nav-links, .btn-nav { display: none; }
+  .hamburger { display: flex; margin-left: auto; }
+  .footer-row { flex-direction: column; }
+  .cta-wrap { padding: 3rem 2rem; }
+}
+</style>
+</head>
+<body>
+
+<div id="beach-photo"></div>
+<div id="beach-overlay"></div>
+<video id="ocean-video" muted playsinline preload="auto">
+  <source src="https://videos.pexels.com/video-files/3115506/3115506-hd_1920_1080_25fps.mp4" type="video/mp4"/>
+  <source src="https://videos.pexels.com/video-files/3115506/3115506-uhd_2560_1440_24fps.mp4" type="video/mp4"/>
+</video>
+<div id="sun-glow"></div>
+<div class="vignette"></div>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><div class="logo-mark">N</div>Normandie Plumbing</a>
+    <div class="nav-links">
+      <a href="how-it-works.html">How It Works</a>
+      <a href="services.html">Services</a>
+      <a href="contact.html" class="active">Contact</a>
+    </div>
+    <a href="tel:2133377719" class="btn-nav">Call Now</a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="how-it-works.html">How It Works</a>
+  <a href="services.html">Services</a>
+  <a href="contact.html">Contact</a>
+  <a href="tel:2133377719" class="btn btn-primary">(213) 337-7719</a>
+</div>
+
+<div class="container">
+  <div class="page-hero">
+    <div class="eye">Reach us</div>
+    <h1>We're a phone call<br/><em>away, right now.</em></h1>
+    <p>Call, check our hours, or get directions. Jessy and his team serve Los Angeles and nearby areas — open daily until 9 PM, with emergency availability around the clock.</p>
+  </div>
+</div>
+
+<div class="container">
+  <div class="content-section">
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-label">Phone</div>
+        <div class="contact-main"><a href="tel:2133377719">(213) 337-7719</a></div>
+        <p class="contact-sub">Call or text anytime. We answer fast for emergency calls and do our best to dispatch same-day for all other jobs.</p>
+        <a href="tel:2133377719" class="card-call-btn">Call Now →</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-label">Hours</div>
+        <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem"><div class="open-badge">Open now</div></div>
+        <table class="hours-table">
+          <tr><td>Monday</td><td>8:00 AM – 9:00 PM</td></tr>
+          <tr><td>Tuesday</td><td>8:00 AM – 9:00 PM</td></tr>
+          <tr><td>Wednesday</td><td>8:00 AM – 9:00 PM</td></tr>
+          <tr><td>Thursday</td><td>8:00 AM – 9:00 PM</td></tr>
+          <tr><td>Friday</td><td>8:00 AM – 9:00 PM</td></tr>
+          <tr><td>Saturday</td><td>8:00 AM – 9:00 PM</td></tr>
+          <tr><td>Sunday</td><td>8:00 AM – 9:00 PM</td></tr>
+        </table>
+        <p class="contact-sub" style="margin-top:1rem">Emergency calls accepted outside these hours.</p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-label">Address</div>
+        <div class="contact-main">3560 S Western Ave #275</div>
+        <p class="contact-sub">Los Angeles, CA 90018<br/>Serving Los Angeles and nearby areas.</p>
+        <div class="map-wrap">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1BA3CC" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          <p class="map-address">3560 S Western Ave #275<br/>Los Angeles, CA 90018</p>
+          <a href="https://maps.google.com/?q=3560+S+Western+Ave+%23275+Los+Angeles+CA+90018" target="_blank" rel="noopener" class="map-link">Open in Google Maps →</a>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-label">Google Reviews</div>
+        <div class="stars-row"><div class="stars-big">★★★★★</div><div class="stars-label">5.0 · 15 reviews</div></div>
+        <p class="contact-sub" style="margin-top:1rem">"My water line repair was perfectly handled by Jessy and his team. They delivered affordable and impressive service with no delays."</p>
+        <p class="contact-sub" style="margin-top:.75rem">"The service was exceptional and the job was completed with no delays. A phenomenal plumbing repair company."</p>
+        <p class="contact-sub" style="margin-top:.75rem">"The plumber removed the obstruction safely, tested the system, and the disposal runs freely again."</p>
+      </div>
+      <div class="contact-card full">
+        <div class="contact-label">Service Area</div>
+        <div class="contact-main">Los Angeles &amp; Nearby Areas</div>
+        <p class="contact-sub" style="max-width:640px">We dispatch to homes and businesses throughout Los Angeles County. Call us at (213) 337-7719 to confirm we cover your neighborhood — we're usually able to reach most of the greater LA area the same day.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="cta-section">
+    <div class="cta-wrap">
+      <div class="eye cta-eye" style="justify-content:center">Emergency? Don't wait.</div>
+      <h2>Call us now —<br/><em>we'll be there fast.</em></h2>
+      <p>Open until 9 PM daily. Emergency availability around the clock. Serving all of Los Angeles.</p>
+      <div class="cta-btns">
+        <a href="tel:2133377719" class="btn btn-primary btn-lg">Call (213) 337-7719 →</a>
+        <a href="services.html" class="btn-ghost-dark">View services</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-row">
+    <div>
+      <a href="index.html" class="footer-logo"><div class="footer-logo-mark">N</div>Normandie Plumbing</a>
+      <p class="footer-tagline">Fast, affordable emergency plumbing.<br/>No delays. No surprises.</p>
+    </div>
+    <div class="footer-links">
+      <a href="how-it-works.html">How It Works</a>
+      <a href="services.html">Services</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Normandie Emergency Plumbers. All rights reserved.</p>
+    <a href="tel:2133377719">(213) 337-7719</a>
+  </div>
+</footer>
+
+<div class="c-dot" id="cdot"></div>
+<div class="c-frame" id="cframe">
+  <div class="c-frame-tl"></div><div class="c-frame-tr"></div>
+  <div class="c-frame-bl"></div><div class="c-frame-br"></div>
+</div>
+
+<script>
+(function() {
+  /* Nav */
+  window.addEventListener('scroll', function() {
+    document.getElementById('nav').classList.toggle('scrolled', scrollY > 60);
+  }, {passive: true});
+  (function() {
+    var btn = document.getElementById('hamburger'), menu = document.getElementById('mobile-menu');
+    btn.addEventListener('click', function() { var o = menu.classList.toggle('open'); btn.classList.toggle('open', o); document.body.style.overflow = o ? 'hidden' : ''; });
+    menu.querySelectorAll('a').forEach(function(a) { a.addEventListener('click', function() { menu.classList.remove('open'); btn.classList.remove('open'); document.body.style.overflow = ''; }); });
+  })();
+
+  /* Cursor */
+  var dot = document.getElementById('cdot'), frame = document.getElementById('cframe');
+  document.addEventListener('mousemove', function(e) { var t = 'translate(calc('+e.clientX+'px - 50%),calc('+e.clientY+'px - 50%))'; dot.style.transform = t; frame.style.transform = t; }, {passive: true});
+  document.querySelectorAll('a,button').forEach(function(el) { el.addEventListener('mouseenter', function() { frame.classList.add('hover'); }); el.addEventListener('mouseleave', function() { frame.classList.remove('hover'); }); });
+  document.addEventListener('mouseleave', function() { dot.style.opacity='0'; frame.style.opacity='0'; });
+  document.addEventListener('mouseenter', function() { dot.style.opacity='1'; frame.style.opacity='1'; });
+
+  /* Sun glow parallax */
+  var sun = document.getElementById('sun-glow');
+  document.addEventListener('mousemove', function(e) {
+    var x = (e.clientX / window.innerWidth - 0.5) * 30;
+    var y = (e.clientY / window.innerHeight - 0.5) * 15;
+    sun.style.transform = 'translate(calc(-50% + ' + x + 'px), calc(-50% + ' + y + 'px))';
+  }, {passive: true});
+
+  /* Video scrub setup */
+  var vid = document.getElementById('ocean-video');
+  var beachPhoto = document.getElementById('beach-photo');
+  var SCRUB_DURATION = 12;
+
+  vid.addEventListener('loadeddata', function() {
+    vid.classList.add('ready');
+  }, {once: true});
+
+  /* Lerp scroll camera */
+  var PATH = [
+    { tx:  0,  ty:  0 },
+    { tx: -13, ty: -6 },
+    { tx:  13, ty: -11 },
+    { tx: -9,  ty: -7 },
+    { tx:  0,  ty: -14 }
+  ];
+
+  function applyCamera(p) {
+    var segs = PATH.length - 1;
+    var si = Math.min(Math.floor(p * segs), segs - 1);
+    var t = (p * segs) - si;
+    t = t * t * (3 - 2 * t);
+    var A = PATH[si], B = PATH[si + 1];
+    var tx = A.tx + (B.tx - A.tx) * t;
+    var ty = A.ty + (B.ty - A.ty) * t;
+    vid.style.transform = 'scale(1.28) translateX(' + tx.toFixed(2) + '%) translateY(' + ty.toFixed(2) + '%)';
+    beachPhoto.style.backgroundPosition =
+      (50 + tx * 0.5).toFixed(1) + '% ' +
+      (55 + ty * 0.4).toFixed(1) + '%';
+  }
+
+  var targetP = 0, lerpP = 0;
+  window.addEventListener('scroll', function() {
+    var max = Math.max(document.body.scrollHeight - window.innerHeight, 1);
+    targetP = window.scrollY / max;
+  }, {passive: true});
+
+  function tick() {
+    requestAnimationFrame(tick);
+    lerpP += (targetP - lerpP) * 0.08;
+    applyCamera(lerpP);
+    if (vid.readyState >= 2) {
+      var t = lerpP * SCRUB_DURATION;
+      if (vid.fastSeek) vid.fastSeek(t);
+      else vid.currentTime = t;
+    }
+  }
+  tick();
+})();
+</script>
+</body>
+</html>

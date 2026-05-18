@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Services — C &amp; C Business System</title>
+<meta name="description" content="Full breakdown of every security service C & C Business System offers in Los Angeles: 4-channel Full HD DVR install, IP cameras, mobile viewing, maintenance."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;}
+:root{
+  --bg:#060C0A;
+  --bg-rgb:6,12,10;
+  --text:#ECF4EE;
+  --muted:rgba(236,244,238,.55);
+  --muted2:rgba(236,244,238,.32);
+  --border:rgba(255,255,255,.07);
+  --border-hi:rgba(255,255,255,.14);
+  --accent:#00D26A;
+  --accent-rgb:0,210,106;
+  --accent-dark:#00A554;
+  --accent-light:#6CFFAE;
+  --head:'Syne',sans-serif;
+  --body:'Inter',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+body{background:var(--bg);color:var(--text);font-family:var(--body);overflow-x:hidden;cursor:none;-webkit-font-smoothing:antialiased;}
+::-webkit-scrollbar{width:0;}
+a,button,.hamburger{cursor:none;}
+.bg-grad{position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 20% 0%,rgba(0,210,106,.10),transparent 55%),radial-gradient(ellipse at 80% 100%,rgba(108,255,174,.06),transparent 60%),#060C0A;}
+.bg-grid{position:fixed;inset:0;z-index:-1;background-image:linear-gradient(rgba(108,255,174,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(108,255,174,.04) 1px,transparent 1px);background-size:62px 62px;mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 75%);}
+.scanlines{position:fixed;inset:0;z-index:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(108,255,174,.018) 3px,rgba(108,255,174,.018) 4px);}
+.c-dot{position:fixed;left:0;top:0;width:5px;height:5px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:10000;will-change:transform;box-shadow:0 0 10px var(--accent);}
+.c-frame{position:fixed;left:0;top:0;width:26px;height:26px;pointer-events:none;z-index:9999;will-change:transform;transition:width .18s,height .18s;}
+.c-frame-tl,.c-frame-tr,.c-frame-bl,.c-frame-br{position:absolute;width:8px;height:8px;border-color:rgba(108,255,174,.55);border-style:solid;transition:width .18s,height .18s,border-color .18s,transform .18s;}
+.c-frame-tl{top:0;left:0;border-width:1.5px 0 0 1.5px;}
+.c-frame-tr{top:0;right:0;border-width:1.5px 1.5px 0 0;}
+.c-frame-bl{bottom:0;left:0;border-width:0 0 1.5px 1.5px;}
+.c-frame-br{bottom:0;right:0;border-width:0 1.5px 1.5px 0;}
+.c-frame.hover{width:44px;height:44px;}
+.c-frame.hover .c-frame-tl,.c-frame.hover .c-frame-tr,.c-frame.hover .c-frame-bl,.c-frame.hover .c-frame-br{width:13px;height:13px;border-color:#fff;}
+.c-frame.hover .c-frame-tl{transform:translate(-2px,-2px);}
+.c-frame.hover .c-frame-tr{transform:translate(2px,-2px);}
+.c-frame.hover .c-frame-bl{transform:translate(-2px,2px);}
+.c-frame.hover .c-frame-br{transform:translate(2px,2px);}
+#nav{position:fixed;inset:0 0 auto;z-index:200;padding:1.75rem 0;transition:padding .3s,background .3s;}
+#nav.scrolled{padding:1.05rem 0;background:rgba(6,12,10,.86);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.nav-inner{max-width:1180px;margin:0 auto;padding:0 2.5rem;display:flex;align-items:center;gap:2rem;}
+.logo{font-family:var(--head);font-size:1.15rem;font-weight:800;color:var(--text);text-decoration:none;letter-spacing:-.02em;display:flex;align-items:center;gap:.6rem;}
+.logo-mark{width:28px;height:28px;border-radius:7px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:900;color:#031;letter-spacing:-.05em;box-shadow:0 0 18px rgba(0,210,106,.35);}
+.rec-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:.4rem;box-shadow:0 0 8px var(--accent);animation:rec 1.8s ease-in-out infinite;}
+@keyframes rec{0%,100%{opacity:1;}50%{opacity:.22;}}
+.nav-links{display:flex;gap:2.25rem;margin-left:auto;}
+.nav-links a{color:rgba(236,244,238,.5);text-decoration:none;font-size:.85rem;font-weight:500;transition:color .18s;}
+.nav-links a:hover,.nav-links a.active{color:var(--text);}
+.btn-nav{display:inline-flex;align-items:center;gap:.4rem;padding:.6rem 1.2rem;border-radius:8px;font-size:.84rem;font-weight:600;text-decoration:none;border:1px solid var(--border-hi);color:var(--text);background:transparent;transition:all .18s;}
+.btn-nav:hover{background:var(--accent);border-color:var(--accent);color:#031;}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:4px;}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--text);transition:all .22s;}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+.mobile-menu{display:none;position:fixed;inset:0;z-index:190;background:rgba(6,12,10,.97);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{font-family:var(--head);font-size:1.7rem;font-weight:700;color:rgba(236,244,238,.55);text-decoration:none;}
+.mobile-menu a:hover{color:var(--text);}
+@media(max-width:900px){.nav-links,.btn-nav{display:none;}.hamburger{display:flex;margin-left:auto;}}
+.btn{display:inline-flex;align-items:center;gap:.55rem;padding:.95rem 1.85rem;border-radius:8px;font-family:var(--body);font-size:.92rem;font-weight:600;text-decoration:none;transition:all .2s;border:none;white-space:nowrap;}
+.btn-primary{background:var(--accent);color:#031;}
+.btn-primary:hover{background:var(--accent-dark);transform:translateY(-1px);box-shadow:0 10px 32px rgba(0,210,106,.42);}
+.btn-ghost{background:rgba(255,255,255,.10);color:#fff;border:1px solid rgba(255,255,255,.26);}
+.btn-ghost:hover{background:rgba(255,255,255,.20);border-color:rgba(255,255,255,.44);}
+.btn-lg{padding:1.05rem 2.05rem;font-size:.98rem;}
+.eye{display:inline-flex;align-items:center;gap:.65rem;font-family:var(--mono);font-size:.66rem;font-weight:500;letter-spacing:.22em;color:rgba(0,210,106,.78);text-transform:uppercase;margin-bottom:1.6rem;}
+.eye::before{content:'';width:22px;height:1px;background:rgba(0,210,106,.5);}
+.page-hero{padding:11rem 2.5rem 5rem;position:relative;z-index:2;}
+.page-hero-inner{max-width:1180px;margin:0 auto;}
+h1.page-h{font-family:var(--head);font-size:clamp(2.6rem,6.4vw,5.4rem);font-weight:800;line-height:.98;letter-spacing:-.035em;margin-bottom:1.4rem;}
+h1.page-h .em{color:var(--accent-light);}
+.page-sub{font-size:1.05rem;color:rgba(236,244,238,.7);max-width:680px;line-height:1.7;}
+.section{padding:5rem 2.5rem;position:relative;z-index:2;}
+.section-inner{max-width:1180px;margin:0 auto;}
+.h2{font-family:var(--head);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;letter-spacing:-.025em;line-height:1.1;margin-bottom:.8rem;}
+.h2 .em{color:var(--accent-light);}
+.section p.lead{color:rgba(236,244,238,.66);font-size:1rem;line-height:1.7;max-width:680px;margin-bottom:2.5rem;}
+.srv-row{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;margin-top:2rem;}
+.srv-row.three{grid-template-columns:repeat(3,1fr);}
+.srv{background:rgba(8,16,12,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:14px;padding:2.25rem;transition:background .25s,border-color .25s,transform .25s;}
+.srv:hover{background:rgba(0,210,106,.08);border-color:rgba(0,210,106,.3);transform:translateY(-3px);}
+.srv-num{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;color:rgba(0,210,106,.65);margin-bottom:1rem;}
+.srv-t{font-family:var(--head);font-size:1.35rem;font-weight:700;color:var(--text);margin-bottom:.7rem;letter-spacing:-.015em;}
+.srv-d{font-size:.9rem;line-height:1.7;color:rgba(236,244,238,.65);}
+.srv ul{margin-top:1rem;list-style:none;padding:0;}
+.srv ul li{font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;color:rgba(236,244,238,.55);padding:.35rem 0;display:flex;align-items:flex-start;gap:.6rem;}
+.srv ul li::before{content:'▸';color:var(--accent);font-size:.7rem;flex-shrink:0;margin-top:.05rem;}
+@media(max-width:900px){.srv-row,.srv-row.three{grid-template-columns:1fr;}}
+.pkg{background:linear-gradient(135deg,rgba(0,210,106,.10),rgba(108,255,174,.04));border:1px solid rgba(0,210,106,.28);border-radius:18px;padding:3rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;}
+.pkg-spec{font-family:var(--mono);font-size:.78rem;}
+.pkg-spec li{list-style:none;padding:.7rem 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:1rem;color:rgba(236,244,238,.85);}
+.pkg-spec li span:first-child{color:rgba(108,255,174,.7);text-transform:uppercase;letter-spacing:.18em;font-size:.66rem;}
+.pkg h3{font-family:var(--head);font-size:2.4rem;font-weight:700;line-height:1.05;letter-spacing:-.025em;margin-bottom:1rem;}
+.pkg h3 .em{color:var(--accent-light);}
+.pkg p{color:rgba(236,244,238,.7);line-height:1.7;font-size:.95rem;margin-bottom:1.6rem;}
+.pkg-sku{display:inline-block;font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;color:rgba(108,255,174,.65);background:rgba(0,210,106,.10);padding:.4rem .85rem;border-radius:4px;margin-bottom:1.2rem;}
+@media(max-width:900px){.pkg{grid-template-columns:1fr;padding:2rem;gap:2rem;}}
+.cta-strip{background:rgba(8,16,12,.7);border:1px solid var(--border-hi);border-radius:16px;padding:3rem 2.5rem;text-align:center;}
+.cta-strip h3{font-family:var(--head);font-size:clamp(1.8rem,4vw,2.6rem);font-weight:700;letter-spacing:-.02em;margin-bottom:.8rem;}
+.cta-strip h3 .em{color:var(--accent-light);}
+.cta-strip p{color:rgba(236,244,238,.6);margin-bottom:1.6rem;font-size:.95rem;}
+.cta-strip .actions{display:flex;gap:.85rem;justify-content:center;flex-wrap:wrap;}
+footer{position:relative;z-index:5;background:#020403;padding:4rem 0 2.5rem;border-top:1px solid var(--border);margin-top:5rem;}
+.footer-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:2.5rem;gap:2rem;max-width:1180px;margin:0 auto;padding:0 2.5rem;}
+.footer-logo{font-family:var(--head);font-size:1.1rem;font-weight:800;color:#fff;text-decoration:none;display:flex;align-items:center;gap:.5rem;margin-bottom:.7rem;}
+.footer-logo-mark{width:24px;height:24px;border-radius:7px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:.66rem;font-weight:900;color:#031;}
+.footer-tagline{color:rgba(255,255,255,.32);font-size:.82rem;line-height:1.65;max-width:300px;}
+.footer-links{display:flex;gap:2.5rem;align-items:center;}
+.footer-links a{color:rgba(255,255,255,.32);text-decoration:none;font-size:.85rem;transition:color .18s;}
+.footer-links a:hover{color:#fff;}
+.footer-bottom{border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;max-width:1180px;margin:0 auto;padding:1.6rem 2.5rem 0;}
+.footer-bottom p,.footer-bottom a{color:rgba(255,255,255,.24);font-size:.74rem;text-decoration:none;font-family:var(--mono);letter-spacing:.08em;}
+.footer-bottom a:hover{color:#fff;}
+@media(max-width:900px){.footer-row{flex-direction:column;}.footer-links{flex-wrap:wrap;gap:1.4rem;}}
+</style>
+</head>
+<body>
+
+<div class="bg-grad"></div>
+<div class="bg-grid"></div>
+<div class="scanlines"></div>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><span class="logo-mark">C&amp;C</span><span><span class="rec-dot"></span>C&amp;C.system</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="services.html" class="active">Services</a>
+      <a href="how-it-works.html">How It Works</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <a href="tel:2133893896" class="btn-nav">Call (213) 389-3896</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="services.html">Services</a>
+  <a href="how-it-works.html">How It Works</a>
+  <a href="contact.html">Contact</a>
+  <a href="tel:2133893896" style="color:var(--accent-light);">Call (213) 389-3896</a>
+</div>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="eye">Services · LA · CCTV · DVR</div>
+    <h1 class="page-h">Six things we do <span class="em">very well.</span></h1>
+    <p class="page-sub">We're a small Pico-Union shop with a focused product: a Korean-built 4-channel Full HD DVR package and the install work to put it in your hands. Below is every service we offer and what's included in each.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="pkg">
+      <div>
+        <span class="pkg-sku">SKU · MIK-DVR4-1080</span>
+        <h3>The flagship: <span class="em">4-CH Full HD DVR</span></h3>
+        <p>Our most-requested setup. Four 1080p IR cameras, a Made-in-Korea DVR, mobile app paired and tested, neat cabling. Sized for small businesses, restaurants, garages, and homes that want clear footage day and night.</p>
+        <a href="tel:2133893896" class="btn btn-primary btn-lg">Get a Quote →</a>
+      </div>
+      <ul class="pkg-spec">
+        <li><span>Channels</span><span>4</span></li>
+        <li><span>Resolution</span><span>1080p Full HD</span></li>
+        <li><span>Origin</span><span>Made in Korea</span></li>
+        <li><span>Night Vision</span><span>IR 25–30m</span></li>
+        <li><span>Mobile</span><span>iOS / Android / Web</span></li>
+        <li><span>Install Time</span><span>~3 hrs typical</span></li>
+        <li><span>Same-day</span><span>Yes (most jobs)</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="eye">All services</div>
+    <h2 class="h2">Hardware, install, <span class="em">and aftercare.</span></h2>
+    <p class="lead">If your job calls for more than the standard 4-channel — more cameras, a different mount, retention beyond a month — say the word. The package is a starting point, not a ceiling.</p>
+    <div class="srv-row three">
+      <div class="srv">
+        <div class="srv-num">01 / DVR</div>
+        <div class="srv-t">4-CH Full HD DVR</div>
+        <div class="srv-d">Korean-built digital video recorder. Records all four cameras at 1080p with motion detection, schedules, and a hard drive sized to your retention window.</div>
+        <ul><li>Made in Korea hardware</li><li>1080p capture, 30fps</li><li>HDD: 1TB / 2TB / 4TB / custom</li><li>Motion + schedule recording</li></ul>
+      </div>
+      <div class="srv">
+        <div class="srv-num">02 / Cameras</div>
+        <div class="srv-t">1080p IR Cameras</div>
+        <div class="srv-d">Weatherproof bullet or dome housings, infrared LEDs for true night vision. We aim and seal each one before we leave.</div>
+        <ul><li>Bullet or dome options</li><li>Night IR range 25–30m</li><li>IP66 weather-rated housing</li><li>Aimed + sealed on-site</li></ul>
+      </div>
+      <div class="srv">
+        <div class="srv-num">03 / Mobile</div>
+        <div class="srv-t">Remote Viewing</div>
+        <div class="srv-d">iPhone, Android, and any web browser. We pair the DVR to your phone, test playback from outside the building, and write the login down.</div>
+        <ul><li>iOS &amp; Android apps</li><li>Web browser viewing</li><li>Tested off-network</li><li>Login documented for you</li></ul>
+      </div>
+      <div class="srv">
+        <div class="srv-num">04 / Cabling</div>
+        <div class="srv-t">Clean Cable Runs</div>
+        <div class="srv-d">RG-59 Siamese or pre-made BNC runs. We route through attic, soffit, and inside walls where we can. No surface clutter, no exposed coils.</div>
+        <ul><li>RG-59 Siamese / BNC</li><li>Attic + soffit routing</li><li>In-wall where possible</li><li>Drilled clean, sealed back</li></ul>
+      </div>
+      <div class="srv">
+        <div class="srv-num">05 / Onsite</div>
+        <div class="srv-t">Same-day Install</div>
+        <div class="srv-d">Most 4-camera jobs done in a single visit. Power box mounted, DVR seated, cameras up, monitor connected — usually inside three hours, sometimes faster.</div>
+        <ul><li>Typical 4-CH: ~3 hrs</li><li>Power box mounted</li><li>Monitor connected on-site</li><li>Walk-through before leaving</li></ul>
+      </div>
+      <div class="srv">
+        <div class="srv-num">06 / Service</div>
+        <div class="srv-t">Maintenance &amp; Adds</div>
+        <div class="srv-d">Adding a fifth camera? Hard drive full? Lens fogged after a year? Same number, same crew, reasonable quote — for new and existing systems alike.</div>
+        <ul><li>Add cameras to existing rigs</li><li>HDD swaps and upgrades</li><li>Camera realignment / clean</li><li>Firmware refresh</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="cta-strip">
+      <div class="eye" style="justify-content:center;">Pricing? Specifics?</div>
+      <h3>Just call. We'll <span class="em">walk you through it.</span></h3>
+      <p>Pricing depends on camera count, cable run length, and where the DVR lives. Quotes are real numbers — given on the phone or after a quick site visit. No subscriptions, no monthly anything.</p>
+      <div class="actions">
+        <a href="tel:2133893896" class="btn btn-primary btn-lg">Call (213) 389-3896 →</a>
+        <a href="how-it-works.html" class="btn btn-ghost btn-lg">See How It Works</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-row">
+    <div>
+      <a href="index.html" class="footer-logo"><span class="footer-logo-mark">C&amp;C</span>C&amp;C Business System</a>
+      <p class="footer-tagline">Security system supplier · Los Angeles · 4-channel Full HD DVR packages, Made in Korea. Install, maintenance, and remote viewing setup.</p>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="how-it-works.html">How It Works</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 C &amp; C Business System · 1738 S Vermont Ave, LA 90006</p>
+    <a href="tel:2133893896">(213) 389-3896</a>
+  </div>
+</footer>
+
+<div class="c-dot" id="cdot"></div>
+<div class="c-frame" id="cframe">
+  <div class="c-frame-tl"></div><div class="c-frame-tr"></div>
+  <div class="c-frame-bl"></div><div class="c-frame-br"></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var dot=document.getElementById('cdot'),frame=document.getElementById('cframe');
+document.addEventListener('mousemove',function(e){
+  var t='translate(calc('+e.clientX+'px - 50%),calc('+e.clientY+'px - 50%))';
+  dot.style.transform=t;frame.style.transform=t;
+},{passive:true});
+function bindHover(el){
+  el.addEventListener('mouseenter',function(){frame.classList.add('hover');});
+  el.addEventListener('mouseleave',function(){frame.classList.remove('hover');});
+}
+var hovers=document.querySelectorAll('a,button');
+for(var hi=0;hi<hovers.length;hi++)bindHover(hovers[hi]);
+document.addEventListener('mouseleave',function(){dot.style.opacity='0';frame.style.opacity='0';});
+document.addEventListener('mouseenter',function(){dot.style.opacity='1';frame.style.opacity='1';});
+window.addEventListener('scroll',function(){
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);
+},{passive:true});
+var hb=document.getElementById('hamburger'),mm=document.getElementById('mobile-menu');
+hb.addEventListener('click',function(){
+  var o=mm.classList.toggle('open');
+  hb.classList.toggle('open',o);
+  document.body.style.overflow=o?'hidden':'';
+});
+var mLinks=mm.querySelectorAll('a');
+for(var mi=0;mi<mLinks.length;mi++){
+  mLinks[mi].addEventListener('click',function(){
+    mm.classList.remove('open');
+    hb.classList.remove('open');
+    document.body.style.overflow='';
+  });
+}
+})();
+</script>
+</body>
+</html>

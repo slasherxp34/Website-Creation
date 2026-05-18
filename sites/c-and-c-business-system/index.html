@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>C &amp; C Business System — Security Cameras &amp; Korean DVR · Los Angeles</title>
+<meta name="description" content="C & C Business System — security system supplier in Los Angeles. 4-channel Full HD 1080p DVR packages, Made in Korea. Install, maintenance, remote viewing. Call (213) 389-3896."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;}
+:root{
+  --bg:#060C0A;
+  --bg-rgb:6,12,10;
+  --text:#ECF4EE;
+  --text-rgb:236,244,238;
+  --muted:rgba(236,244,238,.55);
+  --muted2:rgba(236,244,238,.32);
+  --border:rgba(255,255,255,.07);
+  --border-hi:rgba(255,255,255,.14);
+  --accent:#00D26A;
+  --accent-rgb:0,210,106;
+  --accent-dark:#00A554;
+  --accent-light:#6CFFAE;
+  --accent-light-rgb:108,255,174;
+  --head:'Syne',sans-serif;
+  --body:'Inter',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+body{background:var(--bg);color:var(--text);font-family:var(--body);overflow-x:hidden;cursor:none;-webkit-font-smoothing:antialiased;}
+::-webkit-scrollbar{width:0;}
+a,button,.hamburger{cursor:none;}
+#beach-photo{position:fixed;inset:0;z-index:-1;background-image:url('https://images.unsplash.com/photo-1444723121867-7a241cacace9?auto=format&fit=crop&w=2400&q=80');background-size:cover;background-position:center 55%;filter:saturate(.7) brightness(.55) hue-rotate(95deg);}
+#ocean-video{position:fixed;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease;will-change:transform;filter:hue-rotate(85deg) saturate(.7) brightness(.5);}
+#ocean-video.ready{opacity:.78;}
+#beach-overlay{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to bottom,rgba(6,12,10,.42) 0%,rgba(6,12,10,.18) 38%,rgba(6,12,10,.45) 65%,rgba(2,6,4,.78) 100%);}
+#night-glow{position:fixed;z-index:2;pointer-events:none;width:780px;height:780px;border-radius:50%;top:-16%;right:6%;background:radial-gradient(circle,rgba(108,255,174,.18) 0%,rgba(0,210,106,.10) 32%,rgba(0,210,106,.04) 58%,transparent 72%);filter:blur(38px);will-change:transform;transition:transform .35s ease-out;}
+.vignette{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,transparent 36%,rgba(2,6,4,.45) 100%);}
+.scanlines{position:fixed;inset:0;z-index:3;pointer-events:none;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(108,255,174,.018) 3px,rgba(108,255,174,.018) 4px);mix-blend-mode:screen;}
+.c-dot{position:fixed;left:0;top:0;width:5px;height:5px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:10000;will-change:transform;box-shadow:0 0 10px var(--accent);}
+.c-frame{position:fixed;left:0;top:0;width:26px;height:26px;pointer-events:none;z-index:9999;will-change:transform;transition:width .18s,height .18s;}
+.c-frame-tl,.c-frame-tr,.c-frame-bl,.c-frame-br{position:absolute;width:8px;height:8px;border-color:rgba(108,255,174,.55);border-style:solid;transition:width .18s,height .18s,border-color .18s,transform .18s;}
+.c-frame-tl{top:0;left:0;border-width:1.5px 0 0 1.5px;}
+.c-frame-tr{top:0;right:0;border-width:1.5px 1.5px 0 0;}
+.c-frame-bl{bottom:0;left:0;border-width:0 0 1.5px 1.5px;}
+.c-frame-br{bottom:0;right:0;border-width:0 1.5px 1.5px 0;}
+.c-frame.hover{width:44px;height:44px;}
+.c-frame.hover .c-frame-tl,.c-frame.hover .c-frame-tr,.c-frame.hover .c-frame-bl,.c-frame.hover .c-frame-br{width:13px;height:13px;border-color:#fff;}
+.c-frame.hover .c-frame-tl{transform:translate(-2px,-2px);}
+.c-frame.hover .c-frame-tr{transform:translate(2px,-2px);}
+.c-frame.hover .c-frame-bl{transform:translate(-2px,2px);}
+.c-frame.hover .c-frame-br{transform:translate(2px,2px);}
+#nav{position:fixed;inset:0 0 auto;z-index:200;padding:1.75rem 0;transition:padding .3s,background .3s;}
+#nav.scrolled{padding:1.05rem 0;background:rgba(6,12,10,.86);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.nav-inner{max-width:1180px;margin:0 auto;padding:0 2.5rem;display:flex;align-items:center;gap:2rem;}
+.logo{font-family:var(--head);font-size:1.15rem;font-weight:800;color:var(--text);text-decoration:none;letter-spacing:-.02em;display:flex;align-items:center;gap:.6rem;}
+.logo-mark{width:28px;height:28px;border-radius:7px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:900;color:#031;letter-spacing:-.05em;box-shadow:0 0 18px rgba(0,210,106,.35);}
+.rec-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:.4rem;box-shadow:0 0 8px var(--accent);animation:rec 1.8s ease-in-out infinite;}
+@keyframes rec{0%,100%{opacity:1;}50%{opacity:.22;}}
+.nav-links{display:flex;gap:2.25rem;margin-left:auto;}
+.nav-links a{color:rgba(236,244,238,.5);text-decoration:none;font-size:.85rem;font-weight:500;transition:color .18s;}
+.nav-links a:hover,.nav-links a.active{color:var(--text);}
+.btn-nav{display:inline-flex;align-items:center;gap:.4rem;padding:.6rem 1.2rem;border-radius:8px;font-size:.84rem;font-weight:600;text-decoration:none;border:1px solid var(--border-hi);color:var(--text);background:transparent;transition:all .18s;}
+.btn-nav:hover{background:var(--accent);border-color:var(--accent);color:#031;}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:4px;}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--text);transition:all .22s;}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+.mobile-menu{display:none;position:fixed;inset:0;z-index:190;background:rgba(6,12,10,.97);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{font-family:var(--head);font-size:1.7rem;font-weight:700;color:rgba(236,244,238,.55);text-decoration:none;}
+.mobile-menu a:hover{color:var(--text);}
+@media(max-width:900px){.nav-links,.btn-nav{display:none;}.hamburger{display:flex;margin-left:auto;}}
+.btn{display:inline-flex;align-items:center;gap:.55rem;padding:.95rem 1.85rem;border-radius:8px;font-family:var(--body);font-size:.92rem;font-weight:600;text-decoration:none;transition:all .2s;border:none;white-space:nowrap;}
+.btn-primary{background:var(--accent);color:#031;}
+.btn-primary:hover{background:var(--accent-dark);transform:translateY(-1px);box-shadow:0 10px 32px rgba(0,210,106,.42);}
+.btn-ghost{background:rgba(255,255,255,.10);color:#fff;border:1px solid rgba(255,255,255,.26);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
+.btn-ghost:hover{background:rgba(255,255,255,.20);border-color:rgba(255,255,255,.44);}
+.btn-lg{padding:1.05rem 2.05rem;font-size:.98rem;}
+.eye{display:inline-flex;align-items:center;gap:.65rem;font-family:var(--mono);font-size:.66rem;font-weight:500;letter-spacing:.22em;color:rgba(0,210,106,.78);text-transform:uppercase;margin-bottom:1.6rem;}
+.eye::before{content:'';width:22px;height:1px;background:rgba(0,210,106,.5);}
+#journey{position:relative;z-index:5;width:100%;}
+.stage{position:relative;width:100%;height:100vh;display:flex;align-items:center;justify-content:center;}
+.chap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 2.5rem;opacity:0;pointer-events:none;transition:opacity .15s linear;}
+.chap.visible{pointer-events:auto;}
+.chap-inner{max-width:1180px;width:100%;}
+h1.hero{font-family:var(--head);font-size:clamp(3rem,8.2vw,7.4rem);font-weight:800;line-height:.96;letter-spacing:-.035em;color:var(--text);margin-bottom:1.6rem;}
+h1.hero .em{color:var(--accent-light);}
+h1.hero .dot{color:var(--accent);display:inline-block;transform:translateY(-.05em);}
+.hero-sub{font-size:1.08rem;font-weight:300;color:rgba(236,244,238,.74);max-width:540px;line-height:1.65;margin-bottom:2.4rem;}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;}
+.hero-tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.22em;color:rgba(108,255,174,.6);text-transform:uppercase;margin-left:.5rem;}
+.scroll-hint{position:absolute;bottom:3rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.7rem;font-family:var(--mono);font-size:.6rem;letter-spacing:.28em;color:rgba(236,244,238,.42);text-transform:uppercase;}
+.scroll-hint .line{width:1px;height:38px;background:linear-gradient(to bottom,rgba(108,255,174,.6),transparent);animation:slide 2.4s ease-in-out infinite;}
+@keyframes slide{0%{transform:scaleY(0);transform-origin:top;}50%{transform:scaleY(1);transform-origin:top;}50.01%{transform:scaleY(1);transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
+.frame-corners{position:absolute;width:34px;height:34px;border-color:rgba(108,255,174,.32);border-style:solid;pointer-events:none;}
+.fc-tl{top:6vh;left:2.5rem;border-width:1px 0 0 1px;}
+.fc-tr{top:6vh;right:2.5rem;border-width:1px 1px 0 0;}
+.fc-bl{bottom:6vh;left:2.5rem;border-width:0 0 1px 1px;}
+.fc-br{bottom:6vh;right:2.5rem;border-width:0 1px 1px 0;}
+.h2{font-family:var(--head);font-size:clamp(2.2rem,5.2vw,4rem);font-weight:700;line-height:1.05;letter-spacing:-.03em;color:var(--text);margin-bottom:1.2rem;}
+.h2 .em{color:var(--accent-light);}
+.lead{font-size:1.02rem;color:rgba(236,244,238,.7);max-width:580px;line-height:1.7;margin-bottom:2.6rem;}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;}
+.stat{background:rgba(8,16,12,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:14px;padding:2rem 1.6rem;position:relative;overflow:hidden;}
+.stat::before{content:'';position:absolute;top:0;left:0;width:38px;height:1px;background:var(--accent);}
+.stat-n{font-family:var(--head);font-size:clamp(2.2rem,4.4vw,3.4rem);font-weight:800;color:var(--accent-light);letter-spacing:-.02em;line-height:1;margin-bottom:.5rem;}
+.stat-l{font-family:var(--mono);font-size:.66rem;font-weight:500;letter-spacing:.18em;color:rgba(236,244,238,.5);text-transform:uppercase;}
+@media(max-width:760px){.stat-grid{grid-template-columns:repeat(2,1fr);}}
+.srv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;}
+.srv{background:rgba(8,16,12,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:14px;padding:2rem;transition:background .25s,border-color .25s,transform .25s;position:relative;}
+.srv:hover{background:rgba(0,210,106,.10);border-color:rgba(0,210,106,.32);transform:translateY(-3px);}
+.srv-num{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;color:rgba(0,210,106,.65);margin-bottom:1rem;}
+.srv-t{font-family:var(--head);font-size:1.18rem;font-weight:700;color:var(--text);margin-bottom:.6rem;letter-spacing:-.01em;}
+.srv-d{font-size:.86rem;line-height:1.65;color:rgba(236,244,238,.6);}
+@media(max-width:900px){.srv-grid{grid-template-columns:1fr;}}
+.cta-card{background:rgba(8,16,12,.84);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(0,210,106,.22);border-radius:18px;padding:3rem 2.6rem;max-width:760px;text-align:center;position:relative;overflow:hidden;}
+.cta-card::after{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:80px;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);}
+.cta-h{font-family:var(--head);font-size:clamp(2rem,4.6vw,3.4rem);font-weight:700;line-height:1.05;letter-spacing:-.025em;color:var(--text);margin-bottom:1rem;}
+.cta-h .em{color:var(--accent-light);}
+.cta-sub{color:rgba(236,244,238,.66);font-size:1rem;line-height:1.65;margin-bottom:2rem;}
+.cta-actions{display:flex;gap:.85rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem;}
+.cta-meta{font-family:var(--mono);font-size:.68rem;letter-spacing:.18em;color:rgba(236,244,238,.42);text-transform:uppercase;}
+.cta-meta strong{color:var(--accent-light);font-weight:500;}
+.below{position:relative;z-index:5;background:linear-gradient(to bottom,rgba(2,6,4,.4),rgba(2,6,4,.92));padding:7rem 2.5rem 5rem;}
+.below-inner{max-width:1180px;margin:0 auto;}
+.below-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;}
+.below-grid h3{font-family:var(--head);font-size:2rem;font-weight:700;letter-spacing:-.02em;margin-bottom:1.2rem;}
+.below-grid p{color:rgba(236,244,238,.68);line-height:1.75;font-size:.95rem;margin-bottom:1.1rem;}
+.spec-list{font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;color:rgba(236,244,238,.62);}
+.spec-list li{list-style:none;padding:.7rem 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:1rem;}
+.spec-list li span:first-child{color:rgba(108,255,174,.7);text-transform:uppercase;letter-spacing:.18em;font-size:.66rem;}
+.spec-list li span:last-child{color:rgba(236,244,238,.85);}
+@media(max-width:900px){.below-grid{grid-template-columns:1fr;gap:2.5rem;}}
+.side-progress{position:fixed;left:1.6rem;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:.85rem;align-items:center;}
+.sp-dot{width:7px;height:7px;border-radius:50%;background:rgba(236,244,238,.18);transition:all .25s;cursor:none;}
+.sp-dot.active{background:var(--accent);box-shadow:0 0 10px var(--accent);transform:scale(1.45);}
+@media(max-width:900px){.side-progress{display:none;}}
+footer{position:relative;z-index:5;background:#020403;padding:4rem 0 2.5rem;border-top:1px solid var(--border);}
+.footer-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:2.5rem;gap:2rem;max-width:1180px;margin:0 auto;padding:0 2.5rem;}
+.footer-logo{font-family:var(--head);font-size:1.1rem;font-weight:800;color:#fff;text-decoration:none;display:flex;align-items:center;gap:.5rem;margin-bottom:.7rem;}
+.footer-logo-mark{width:24px;height:24px;border-radius:7px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:.66rem;font-weight:900;color:#031;}
+.footer-tagline{color:rgba(255,255,255,.32);font-size:.82rem;line-height:1.65;max-width:300px;}
+.footer-links{display:flex;gap:2.5rem;align-items:center;}
+.footer-links a{color:rgba(255,255,255,.32);text-decoration:none;font-size:.85rem;transition:color .18s;}
+.footer-links a:hover{color:#fff;}
+.footer-bottom{border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;max-width:1180px;margin:0 auto;padding:1.6rem 2.5rem 0;}
+.footer-bottom p,.footer-bottom a{color:rgba(255,255,255,.24);font-size:.74rem;text-decoration:none;font-family:var(--mono);letter-spacing:.08em;}
+.footer-bottom a:hover{color:#fff;}
+@media(max-width:900px){.footer-row{flex-direction:column;}.footer-links{flex-wrap:wrap;gap:1.4rem;}}
+@media(max-width:760px){.fc-tl,.fc-tr,.fc-bl,.fc-br{display:none;}.chap{padding:0 1.5rem;}h1.hero{font-size:3rem;}.cta-card{padding:2rem 1.6rem;}}
+</style>
+</head>
+<body>
+
+<div id="beach-photo"></div>
+<video id="ocean-video" muted playsinline preload="auto">
+  <source src="https://videos.pexels.com/video-files/12566041/12566041-uhd_2560_1440_30fps.mp4" type="video/mp4"/>
+  <source src="https://videos.pexels.com/video-files/12566041/12566041-hd_1920_1080_30fps.mp4" type="video/mp4"/>
+</video>
+<div id="beach-overlay"></div>
+<div id="night-glow"></div>
+<div class="vignette"></div>
+<div class="scanlines"></div>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><span class="logo-mark">C&amp;C</span><span><span class="rec-dot"></span>C&amp;C.system</span></a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="services.html">Services</a>
+      <a href="how-it-works.html">How It Works</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <a href="tel:2133893896" class="btn-nav">Call (213) 389-3896</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="services.html">Services</a>
+  <a href="how-it-works.html">How It Works</a>
+  <a href="contact.html">Contact</a>
+  <a href="tel:2133893896" style="color:var(--accent-light);">Call (213) 389-3896</a>
+</div>
+
+<div class="side-progress">
+  <div class="sp-dot active"></div>
+  <div class="sp-dot"></div>
+  <div class="sp-dot"></div>
+  <div class="sp-dot"></div>
+</div>
+
+<section id="journey">
+  <div class="stage">
+
+    <div class="chap visible" id="ch-hero">
+      <div class="frame-corners fc-tl"></div>
+      <div class="frame-corners fc-tr"></div>
+      <div class="frame-corners fc-bl"></div>
+      <div class="frame-corners fc-br"></div>
+      <div class="chap-inner">
+        <div class="eye">REC · Los Angeles · Est. Pico-Union</div>
+        <h1 class="hero">C&amp;C<span class="dot">.</span><br/><span class="em">system</span><span class="dot">.</span></h1>
+        <p class="hero-sub">Korean-built 4-channel Full HD DVR packages, professionally installed across Los Angeles. We pick the gear, run the wire, mount the cameras, set up your phone, and walk you through every screen before we leave. <span class="hero-tag">SKU · MIK-DVR4-1080</span></p>
+        <div class="hero-actions">
+          <a href="tel:2133893896" class="btn btn-primary btn-lg">Call (213) 389-3896 →</a>
+          <a href="https://www.google.com/maps/dir/?api=1&destination=1738%20S%20Vermont%20Ave%2C%20Los%20Angeles%2C%20CA%2090006" target="_blank" rel="noopener" class="btn btn-ghost btn-lg">Get Directions</a>
+        </div>
+      </div>
+      <div class="scroll-hint"><span>Scroll</span><div class="line"></div></div>
+    </div>
+
+    <div class="chap" id="ch-stats">
+      <div class="chap-inner">
+        <div class="eye">By the numbers</div>
+        <h2 class="h2">The package. <span class="em">Numbers that matter.</span></h2>
+        <p class="lead">Every install is the same proven hardware: a Made-in-Korea DVR, four 1080p cameras, infrared night vision, and remote viewing on your phone. No upsells, no rented monitoring, no monthly contracts.</p>
+        <div class="stat-grid">
+          <div class="stat"><div class="stat-n" id="s0">0</div><div class="stat-l">Channel DVR</div></div>
+          <div class="stat"><div class="stat-n" id="s1">0</div><div class="stat-l">Pixel resolution</div></div>
+          <div class="stat"><div class="stat-n" id="s2">0</div><div class="stat-l">Star rating</div></div>
+          <div class="stat"><div class="stat-n" id="s3">0</div><div class="stat-l">Made in Korea %</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chap" id="ch-services">
+      <div class="chap-inner">
+        <div class="eye">What we install</div>
+        <h2 class="h2">Watch every door. <span class="em">From anywhere.</span></h2>
+        <div class="srv-grid">
+          <div class="srv"><div class="srv-num">01 / DVR</div><div class="srv-t">4-CH Full HD DVR</div><div class="srv-d">Korean-built 4-channel digital video recorder. 1080p capture, motion detection, scheduled recording, with a hard drive sized to your retention.</div></div>
+          <div class="srv"><div class="srv-num">02 / Cameras</div><div class="srv-t">1080p IR Cameras</div><div class="srv-d">Bullet and dome options, weatherproof housing, infrared night vision to 25–30 meters. Mounted under eaves or directly to soffit.</div></div>
+          <div class="srv"><div class="srv-num">03 / Mobile</div><div class="srv-t">Remote Viewing</div><div class="srv-d">Live feed and playback on iPhone, Android, and any web browser. We pair your devices, test it, and write down the login before we leave.</div></div>
+          <div class="srv"><div class="srv-num">04 / Cabling</div><div class="srv-t">Clean Cable Runs</div><div class="srv-d">RG-59 Siamese or pre-made BNC runs, routed inside attic and walls where possible, drilled neatly through soffit only when needed. No surface clutter.</div></div>
+          <div class="srv"><div class="srv-num">05 / Onsite</div><div class="srv-t">Same-day Install</div><div class="srv-d">Most 4-camera jobs in a single visit. Power box mounted, DVR seated, cameras aimed, monitor connected — typically inside three hours.</div></div>
+          <div class="srv"><div class="srv-num">06 / Service</div><div class="srv-t">Maintenance &amp; Adds</div><div class="srv-d">Adding a fifth camera? Hard drive full? Camera knocked out of alignment? Same number. Same crew. Reasonable quote.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chap" id="ch-cta">
+      <div class="chap-inner" style="display:flex;justify-content:center;">
+        <div class="cta-card">
+          <div class="eye" style="justify-content:center;">Ready when you are</div>
+          <div class="cta-h">Need eyes on your <span class="em">property?</span></div>
+          <p class="cta-sub">One phone call gets you a real estimate. Tell us how many doors, how many corners, and we'll walk you through what a 4-channel package costs — installed, working, and on your phone — before you book.</p>
+          <div class="cta-actions">
+            <a href="tel:2133893896" class="btn btn-primary btn-lg">Call (213) 389-3896 →</a>
+            <a href="contact.html" class="btn btn-ghost btn-lg">See Contact &amp; Hours</a>
+          </div>
+          <div class="cta-meta">1738 S Vermont Ave · Los Angeles · <strong>Closes 6PM</strong></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="below">
+  <div class="below-inner">
+    <div class="below-grid">
+      <div>
+        <div class="eye">Why C &amp; C</div>
+        <h3>Made in Korea, installed by us.</h3>
+        <p>We don't sell rebranded grey-market boxes. The DVR in our 4-channel package is Korean-manufactured — the same generation of hardware that runs commercial CCTV across Seoul. Stable firmware, predictable I/O, parts you can actually source.</p>
+        <p>What changes job to job is the layout. Where the cameras go, how the cable runs, where the recorder lives. That's the part we get right.</p>
+        <p style="margin-top:1.5rem;"><a href="services.html" class="btn btn-primary">See full services →</a></p>
+      </div>
+      <div>
+        <div class="eye">The 4-CH package</div>
+        <ul class="spec-list">
+          <li><span>DVR</span><span>4-Channel · Full HD · Made in Korea</span></li>
+          <li><span>Capture</span><span>1080p @ 30fps per channel</span></li>
+          <li><span>Cameras</span><span>4 × 1080p IR (bullet or dome)</span></li>
+          <li><span>Night vision</span><span>~25–30m IR range</span></li>
+          <li><span>Storage</span><span>HDD sized to your retention</span></li>
+          <li><span>Mobile</span><span>iOS · Android · Web</span></li>
+          <li><span>Install</span><span>Typical 4-CH: 3 hrs · same day</span></li>
+          <li><span>Warranty</span><span>Hardware + workmanship</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-row">
+    <div>
+      <a href="index.html" class="footer-logo"><span class="footer-logo-mark">C&amp;C</span>C&amp;C Business System</a>
+      <p class="footer-tagline">Security system supplier · Los Angeles · 4-channel Full HD DVR packages, Made in Korea. Install, maintenance, and remote viewing setup.</p>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="how-it-works.html">How It Works</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 C &amp; C Business System · 1738 S Vermont Ave, LA 90006</p>
+    <a href="tel:2133893896">(213) 389-3896</a>
+  </div>
+</footer>
+
+<div class="c-dot" id="cdot"></div>
+<div class="c-frame" id="cframe">
+  <div class="c-frame-tl"></div><div class="c-frame-tr"></div>
+  <div class="c-frame-bl"></div><div class="c-frame-br"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+'use strict';
+
+var dot=document.getElementById('cdot'),frame=document.getElementById('cframe');
+document.addEventListener('mousemove',function(e){
+  var t='translate(calc('+e.clientX+'px - 50%),calc('+e.clientY+'px - 50%))';
+  dot.style.transform=t;frame.style.transform=t;
+},{passive:true});
+function bindHover(el){
+  el.addEventListener('mouseenter',function(){frame.classList.add('hover');});
+  el.addEventListener('mouseleave',function(){frame.classList.remove('hover');});
+}
+var hovers=document.querySelectorAll('a,button');
+for(var hi=0;hi<hovers.length;hi++)bindHover(hovers[hi]);
+document.addEventListener('mouseleave',function(){dot.style.opacity='0';frame.style.opacity='0';});
+document.addEventListener('mouseenter',function(){dot.style.opacity='1';frame.style.opacity='1';});
+
+window.addEventListener('scroll',function(){
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);
+},{passive:true});
+
+var hb=document.getElementById('hamburger'),mm=document.getElementById('mobile-menu');
+hb.addEventListener('click',function(){
+  var o=mm.classList.toggle('open');
+  hb.classList.toggle('open',o);
+  document.body.style.overflow=o?'hidden':'';
+});
+var mLinks=mm.querySelectorAll('a');
+for(var mi=0;mi<mLinks.length;mi++){
+  mLinks[mi].addEventListener('click',function(){
+    mm.classList.remove('open');
+    hb.classList.remove('open');
+    document.body.style.overflow='';
+  });
+}
+
+var sunGlow=document.getElementById('night-glow');
+document.addEventListener('mousemove',function(e){
+  var mx=(e.clientX/window.innerWidth-0.5)*32;
+  var my=(e.clientY/window.innerHeight-0.5)*22;
+  sunGlow.style.transform='translate('+mx+'px,'+my+'px)';
+},{passive:true});
+
+gsap.registerPlugin(ScrollTrigger);
+
+var vid=document.getElementById('ocean-video');
+var beachPhoto=document.getElementById('beach-photo');
+var SCRUB_DURATION=12;
+vid.addEventListener('loadeddata',function(){vid.classList.add('ready');},{once:true});
+
+var PATH=[
+  {tx:0, ty:0},
+  {tx:-6, ty:-3},
+  {tx:6, ty:-6},
+  {tx:0, ty:-8}
+];
+
+function applyCamera(p){
+  var segs=PATH.length-1;
+  var si=Math.min(Math.floor(p*segs),segs-1);
+  var t=(p*segs)-si;
+  t=t*t*(3-2*t);
+  var A=PATH[si],B=PATH[si+1];
+  var tx=A.tx+(B.tx-A.tx)*t;
+  var ty=A.ty+(B.ty-A.ty)*t;
+  vid.style.transform='scale(1.16) translateX('+tx.toFixed(2)+'%) translateY('+ty.toFixed(2)+'%)';
+  beachPhoto.style.backgroundPosition=(50+tx*0.5).toFixed(1)+'% '+(55+ty*0.4).toFixed(1)+'%';
+}
+
+var targetP=0,lerpP=0;
+
+ScrollTrigger.create({
+  trigger:'#journey',start:'top top',end:'+=5200',pin:true,
+  onUpdate:function(self){targetP=self.progress;}
+});
+
+function sStep(e0,e1,x){
+  if(e1<=e0)return x>e0?1:0;
+  var v=Math.max(0,Math.min(1,(x-e0)/(e1-e0)));
+  return v*v*(3-2*v);
+}
+
+var chapters=[
+  {el:document.getElementById('ch-hero'),     range:[0,    0.02, 0.18, 0.26]},
+  {el:document.getElementById('ch-stats'),    range:[0.22, 0.30, 0.46, 0.54]},
+  {el:document.getElementById('ch-services'), range:[0.50, 0.58, 0.76, 0.84]},
+  {el:document.getElementById('ch-cta'),      range:[0.80, 0.88, 1.00, 1.00]}
+];
+var dots=document.querySelectorAll('.sp-dot');
+
+var statsTriggered=false;
+function animateStats(){
+  if(statsTriggered)return;
+  statsTriggered=true;
+  var targets=[
+    {el:document.getElementById('s0'),end:4,suffix:'-CH'},
+    {el:document.getElementById('s1'),end:1080,suffix:'p'},
+    {el:document.getElementById('s2'),end:5.0,suffix:'★',dec:true},
+    {el:document.getElementById('s3'),end:100,suffix:'%'}
+  ];
+  for(var k=0;k<targets.length;k++){
+    (function(t){
+      var elapsed=0,dur=1800,step=16;
+      var ti=setInterval(function(){
+        elapsed+=step;
+        var pct=Math.min(elapsed/dur,1);
+        t.el.textContent=(t.dec?(t.end*pct).toFixed(1):Math.floor(t.end*pct))+t.suffix;
+        if(pct>=1)clearInterval(ti);
+      },step);
+    })(targets[k]);
+  }
+}
+
+function tick(){
+  requestAnimationFrame(tick);
+  lerpP+=(targetP-lerpP)*0.08;
+  applyCamera(lerpP);
+  if(vid.readyState>=2){
+    var st=lerpP*SCRUB_DURATION;
+    if(vid.fastSeek)vid.fastSeek(st);
+    else vid.currentTime=st;
+  }
+  var p=lerpP,activeIdx=0;
+  for(var ci=0;ci<chapters.length;ci++){
+    var ch=chapters[ci];
+    var r=ch.range,op;
+    if(ci===0){
+      if(p<=r[2])op=1;
+      else if(p<r[3])op=1-sStep(r[2],r[3],p);
+      else op=0;
+    } else {
+      if(p<r[0])op=0;
+      else if(p<r[1])op=sStep(r[0],r[1],p);
+      else if(p<r[2])op=1;
+      else if(p<r[3])op=1-sStep(r[2],r[3],p);
+      else op=0;
+    }
+    ch.el.style.opacity=op;
+    ch.el.classList.toggle('visible',op>0.05);
+    if(op>0.5)activeIdx=ci;
+  }
+  for(var di=0;di<dots.length;di++){
+    dots[di].classList.toggle('active',di===activeIdx);
+  }
+  if(p>0.24 && p<0.55) animateStats();
+}
+tick();
+
+})();
+</script>
+</body>
+</html>

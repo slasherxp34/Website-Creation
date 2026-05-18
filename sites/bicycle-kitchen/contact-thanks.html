@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Thanks! — Bicycle Kitchen</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+  :root{--bg:#FAFAF8;--text:#1A1A18;--muted:#6B6B60;--accent:#D4501A;--head:'Space Grotesk',sans-serif;--body:'Inter',sans-serif;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:var(--body);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;text-align:center;}
+  .check{width:72px;height:72px;border-radius:50%;background:rgba(43,107,62,.1);border:1px solid rgba(43,107,62,.3);display:flex;align-items:center;justify-content:center;margin:0 auto 2rem;font-size:2rem;animation:pop .5s cubic-bezier(.17,.67,.3,1.4);}
+  @keyframes pop{from{transform:scale(0);}to{transform:scale(1);}}
+  h1{font-family:var(--head);font-size:clamp(2rem,4vw,2.8rem);font-weight:700;letter-spacing:-.02em;margin-bottom:.75rem;}
+  p{color:var(--muted);font-size:1rem;line-height:1.7;max-width:440px;margin:0 auto 2.5rem;}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 2rem;border-radius:8px;font-family:var(--head);font-size:.9rem;font-weight:600;background:var(--accent);color:#fff;transition:all .2s;}
+  .btn:hover{background:#c04415;}
+  </style>
+</head>
+<body>
+<div class="check">✓</div>
+<h1>Message received!</h1>
+<p>Thanks for reaching out. We'll get back to you within a few days. In the meantime, come visit us during any open shift.</p>
+<a href="index.html" class="btn">← Back to Bicycle Kitchen</a>
+</body>
+</html>

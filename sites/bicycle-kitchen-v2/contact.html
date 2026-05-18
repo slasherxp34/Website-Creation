@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Donate &amp; Support — Bicycle Kitchen LA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+body{background:#F7F5F1;color:#111111;font-family:'Inter',sans-serif;overflow-x:hidden;cursor:none;}
+::-webkit-scrollbar{width:0;}
+
+.cdot{position:fixed;width:5px;height:5px;border-radius:50%;background:#E8601B;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);left:0;top:0;}
+.cring{position:fixed;width:32px;height:32px;border-radius:50%;border:1px solid rgba(232,96,27,.42);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);left:0;top:0;transition:width .18s,height .18s,border-color .18s;}
+.cring.h{width:50px;height:50px;border-color:#E8601B;}
+
+#nav{position:fixed;inset:0 0 auto;z-index:200;padding:1.8rem 0;transition:padding .3s,background .3s;}
+#nav.sc{padding:1.1rem 0;background:rgba(247,245,241,.92);backdrop-filter:blur(22px);border-bottom:1px solid rgba(17,17,17,.07);}
+.ni{max-width:1280px;margin:0 auto;padding:0 3rem;display:flex;align-items:center;}
+.nlogo{font-family:'Syne',sans-serif;font-size:.88rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:#111111;display:flex;align-items:center;gap:.52rem;}
+.nlogo-d{width:24px;height:24px;border-radius:50%;border:1.5px solid #E8601B;display:flex;align-items:center;justify-content:center;font-size:.62rem;color:#E8601B;font-weight:800;}
+.nlinks{display:flex;gap:2.2rem;margin:0 auto;}
+.nlinks a{font-size:.62rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;color:rgba(17,17,17,.32);transition:color .18s;}
+.nlinks a:hover,.nlinks a.active{color:#111111;}
+.nbtn{font-size:.62rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;text-decoration:none;color:#111111;padding:.48rem 1.1rem;border:1px solid rgba(17,17,17,.14);border-radius:30px;transition:all .18s;}
+.nbtn:hover{border-color:#E8601B;color:#E8601B;}
+.hbg{display:none;background:none;border:none;cursor:none;padding:.4rem;flex-direction:column;gap:5px;}
+.hbg span{display:block;width:20px;height:1.5px;background:#111111;transition:all .28s;}
+.hbg.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.hbg.open span:nth-child(2){opacity:0;}
+.hbg.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+.mmenu{display:none;position:fixed;inset:0;background:rgba(247,245,241,.98);z-index:190;flex-direction:column;align-items:center;justify-content:center;gap:2.2rem;}
+.mmenu.open{display:flex;}
+.mmenu a{font-family:'Syne',sans-serif;font-size:2rem;font-weight:700;text-decoration:none;color:rgba(17,17,17,.55);transition:color .18s;}
+.mmenu a:hover{color:#111111;}
+
+.page{position:relative;z-index:5;}
+
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 6vw 9vh;}
+.hero-eye{font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(232,96,27,.7);margin-bottom:1.3rem;display:flex;align-items:center;gap:.8rem;}
+.hero-eye::before{content:'';width:22px;height:1px;background:#E8601B;}
+.hero-h1{font-family:'Syne',sans-serif;font-size:clamp(4rem,8.5vw,9.5rem);font-weight:800;letter-spacing:-.045em;line-height:.88;margin-bottom:1.6rem;color:#111111;}
+.hero-h1 em{font-style:normal;color:#E8601B;}
+.hero-p{font-size:.85rem;line-height:1.85;color:rgba(17,17,17,.42);max-width:480px;margin-bottom:2.4rem;}
+
+.pill{display:inline-flex;align-items:center;padding:.68rem 1.55rem;border-radius:40px;font-size:.7rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;transition:all .2s;cursor:none;}
+.pill-f{background:#E8601B;color:#fff;}
+.pill-f:hover{background:#C04A10;transform:translateY(-2px);box-shadow:0 10px 26px rgba(232,96,27,.38);}
+.pill-g{border:1px solid rgba(17,17,17,.2);color:rgba(17,17,17,.7);}
+.pill-g:hover{border-color:#111111;color:#111111;transform:translateY(-2px);}
+.pill-row{display:flex;gap:.85rem;flex-wrap:wrap;}
+
+.sec{padding:6.5rem 6vw;border-top:1px solid rgba(17,17,17,.05);}
+.sec-inner{max-width:1280px;margin:0 auto;}
+.slbl{font-size:.56rem;letter-spacing:.28em;text-transform:uppercase;color:#E8601B;margin-bottom:1.4rem;display:block;}
+.sh{font-family:'Syne',sans-serif;font-size:clamp(1.9rem,3.8vw,3.4rem);font-weight:800;letter-spacing:-.04em;line-height:1;margin-bottom:.9rem;color:#111111;}
+.sh em{font-style:normal;color:#E8601B;}
+.sp{font-size:.88rem;line-height:1.88;color:rgba(17,17,17,.38);max-width:540px;margin-bottom:2.8rem;}
+
+.sup-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;}
+.sup-card{background:rgba(255,255,255,.8);border:1px solid rgba(17,17,17,.06);border-radius:14px;padding:2.4rem;transition:border-color .2s,transform .2s;display:flex;flex-direction:column;}
+.sup-card:hover{border-color:#E8601B;transform:translateY(-4px);}
+.sup-card.featured{background:rgba(232,96,27,.08);border-color:rgba(232,96,27,.22);}
+.sup-icon{font-size:1.6rem;margin-bottom:1.1rem;}
+.sup-title{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:.6rem;color:#111111;}
+.sup-desc{font-size:.78rem;line-height:1.75;color:rgba(17,17,17,.38);flex:1;margin-bottom:1.4rem;}
+.sup-card a{color:#E8601B;text-decoration:none;}
+
+.vol-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(17,17,17,.05);border:1px solid rgba(17,17,17,.05);border-radius:14px;overflow:hidden;}
+.vol-cell{background:rgba(255,255,255,.9);padding:2.8rem;}
+.vol-cell h3{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:.7rem;color:#111111;}
+.vol-cell p{font-size:.8rem;line-height:1.8;color:rgba(17,17,17,.38);margin-bottom:1.4rem;}
+.vol-cell a.inline{color:#E8601B;text-decoration:none;}
+
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(17,17,17,.05);border:1px solid rgba(17,17,17,.05);border-radius:14px;overflow:hidden;}
+.stat{background:rgba(255,255,255,.9);padding:2.2rem 1.8rem;text-align:center;}
+.stat-n{font-family:'Syne',sans-serif;font-size:clamp(2rem,4vw,3.8rem);font-weight:800;line-height:1;margin-bottom:.4rem;color:#111111;}
+.stat-l{font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(17,17,17,.28);}
+
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;}
+.contact-card{background:rgba(255,255,255,.8);border:1px solid rgba(17,17,17,.06);border-radius:14px;padding:2rem;}
+.contact-card h3{font-family:'Syne',sans-serif;font-size:.9rem;font-weight:700;margin-bottom:.7rem;color:#111111;}
+.contact-card p,.contact-card address{font-size:.8rem;line-height:1.85;color:rgba(17,17,17,.38);font-style:normal;}
+.contact-card a{color:#E8601B;text-decoration:none;}
+.contact-card a:hover{text-decoration:underline;}
+
+.cta-box{background:rgba(232,96,27,.07);border:1px solid rgba(232,96,27,.18);border-radius:14px;padding:5rem;text-align:center;}
+.cta-box h2{font-family:'Syne',sans-serif;font-size:clamp(2rem,3.8vw,3.8rem);font-weight:800;letter-spacing:-.04em;margin-bottom:.9rem;color:#111111;}
+.cta-box h2 em{font-style:normal;color:#E8601B;}
+.cta-box p{font-size:.85rem;line-height:1.85;color:rgba(17,17,17,.38);max-width:420px;margin:0 auto 2.1rem;}
+.cta-row{display:flex;gap:.85rem;justify-content:center;flex-wrap:wrap;}
+
+footer{background:#111111;padding:4.5rem 6vw 3rem;border-top:1px solid rgba(255,255,255,.04);}
+.ft{display:flex;justify-content:space-between;align-items:flex-start;gap:3rem;flex-wrap:wrap;padding-bottom:3.5rem;border-bottom:1px solid rgba(255,255,255,.04);margin-bottom:1.8rem;}
+.ftlogo{font-family:'Syne',sans-serif;font-size:.85rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#F0EBE2;text-decoration:none;display:flex;align-items:center;gap:.48rem;margin-bottom:.6rem;}
+.ftlogo-d{width:22px;height:22px;border-radius:50%;border:1px solid #E8601B;display:flex;align-items:center;justify-content:center;font-size:.58rem;color:#E8601B;font-weight:800;}
+.fttag{font-size:.74rem;color:rgba(255,255,255,.2);line-height:1.7;max-width:260px;}
+.ftnav{display:flex;gap:3rem;}
+.ftcol h5{font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.18);margin-bottom:1rem;}
+.ftcol a{display:block;font-size:.76rem;color:rgba(255,255,255,.32);text-decoration:none;margin-bottom:.58rem;transition:color .15s;}
+.ftcol a:hover{color:#F0EBE2;}
+.ftbot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.ftbot span,.ftbot a{font-size:.62rem;color:rgba(255,255,255,.16);text-decoration:none;}
+
+@media(max-width:900px){
+  .sup-grid,.contact-grid{grid-template-columns:1fr 1fr;}
+  .vol-grid{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:1fr 1fr;}
+  .nlinks,.nbtn{display:none;}
+  .hbg{display:flex;}
+}
+@media(max-width:520px){
+  .sup-grid,.contact-grid,.stat-row{grid-template-columns:1fr;}
+  .cta-box{padding:3rem 1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="cdot" id="cdot"></div>
+<div class="cring" id="cring"></div>
+
+<nav id="nav">
+  <div class="ni">
+    <a href="index.html" class="nlogo"><div class="nlogo-d">B</div>Bicycle Kitchen</a>
+    <div class="nlinks">
+      <a href="contact.html" class="active">Donate</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+    <a href="faq.html" class="nbtn">Drop In</a>
+    <button class="hbg" id="hbg"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mmenu" id="mmenu">
+  <a href="contact.html">Donate</a>
+  <a href="faq.html">FAQ</a>
+  <a href="faq.html" class="pill pill-f" style="margin-top:1rem;">Drop In</a>
+</div>
+
+<div class="page">
+
+  <div class="hero">
+    <div class="hero-eye">Support &amp; Get Involved</div>
+    <h1 class="hero-h1">KEEP LA<br/><em>ROLLING.</em></h1>
+    <p class="hero-p">We run on donated bikes, donated time, and community support. 100% volunteer-operated, 100% community-funded. 501(c)(3) — all donations are tax deductible.</p>
+    <div class="pill-row">
+      <a href="https://www.paypal.com/us/fundraiser/charity/2204283" target="_blank" rel="noopener" class="pill pill-f">Donate via PayPal</a>
+      <a href="faq.html" class="pill pill-g">Drop In &amp; Volunteer</a>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-inner">
+      <span class="slbl">How to Help</span>
+      <h2 class="sh">Three ways to<br/><em>make a difference.</em></h2>
+      <p class="sp">Every dollar, every donated bike, and every volunteer hour keeps the shop open and the youth program free.</p>
+      <div class="sup-grid">
+        <div class="sup-card featured">
+          <div class="sup-icon">💸</div>
+          <div class="sup-title">Financial Donation</div>
+          <div class="sup-desc">Cash donations cover rent, tools, and youth program costs. We're a 501(c)(3) — your donation is fully tax deductible. Give via PayPal or email us to set up a recurring gift.</div>
+          <a href="https://www.paypal.com/us/fundraiser/charity/2204283" target="_blank" rel="noopener" class="pill pill-f">Donate via PayPal</a>
+        </div>
+        <div class="sup-card">
+          <div class="sup-icon">🚲</div>
+          <div class="sup-title">Donate Bikes &amp; Parts</div>
+          <div class="sup-desc">Used bikes, frames, wheels, tools, and components — all accepted. Your old gear becomes a youth build or a neighbor's repaired commuter. Drop off during any open session.</div>
+          <a href="faq.html" class="pill pill-g">See Open Hours</a>
+        </div>
+        <div class="sup-card">
+          <div class="sup-icon">🔧</div>
+          <div class="sup-title">Volunteer Your Time</div>
+          <div class="sup-desc">No experience required. Show up to any open session and introduce yourself. We'll pair you with an experienced mechanic and teach you as you go.</div>
+          <a href="faq.html" class="pill pill-g">Drop In to Volunteer</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-inner">
+      <span class="slbl">Impact</span>
+      <h2 class="sh">What your support<br/><em>makes possible.</em></h2>
+      <p class="sp" style="margin-bottom:2rem;">Twenty-plus years of community-powered bicycle access in East Hollywood.</p>
+      <div class="stat-row">
+        <div class="stat"><div class="stat-n">20+</div><div class="stat-l">Years in East Hollywood</div></div>
+        <div class="stat"><div class="stat-n">800+</div><div class="stat-l">Bikes repaired each year</div></div>
+        <div class="stat"><div class="stat-n">200+</div><div class="stat-l">Youth program graduates</div></div>
+        <div class="stat"><div class="stat-n">$0</div><div class="stat-l">Cost to walk in</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-inner">
+      <span class="slbl">Volunteer</span>
+      <h2 class="sh">The shop is built on<br/><em>people like you.</em></h2>
+      <p class="sp">Every mechanic, greeter, and youth mentor is a volunteer. No bike knowledge needed — just show up.</p>
+      <div class="vol-grid">
+        <div class="vol-cell">
+          <h3>Drop-In Mechanic Volunteer</h3>
+          <p>We train new volunteers alongside participants. Show up to any open session (Mon, Tue, Wed, Thu, or Sat) and introduce yourself at the door. You'll be wrenching alongside participants from session one.</p>
+          <a href="faq.html" class="pill pill-f">See Hours</a>
+        </div>
+        <div class="vol-cell">
+          <h3>Youth Program Mentor</h3>
+          <p>Work with riders aged 12–18 over a six-week Build-a-Bike session. Meaningful, structured, and hugely rewarding. Email <a href="mailto:kitchen@bicyclekitchen.org" class="inline">kitchen@bicyclekitchen.org</a> to express interest and get on our volunteer list.</p>
+          <a href="mailto:kitchen@bicyclekitchen.org" class="pill pill-g">Email Us</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-inner">
+      <span class="slbl">Get in Touch</span>
+      <h2 class="sh">Reach us<br/><em>directly.</em></h2>
+      <p class="sp">Questions about donating, volunteering, or the youth program? We're a volunteer-run shop — responses may take a day or two, but we always reply.</p>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>Email</h3>
+          <p><a href="mailto:kitchen@bicyclekitchen.org">kitchen@bicyclekitchen.org</a><br/>Best for donation inquiries, youth program interest, and volunteer sign-up.</p>
+        </div>
+        <div class="contact-card">
+          <h3>Phone</h3>
+          <p><a href="tel:3236622776">(323) 662-2776</a><br/>Best reached during open session hours. Leave a message if we're busy — we'll call back.</p>
+        </div>
+        <div class="contact-card">
+          <h3>In Person</h3>
+          <address>
+            4429 Fountain Ave<br/>
+            Los Angeles, CA 90029<br/>
+            Mon–Thu 6–9 pm · Sat 12–3 pm
+          </address>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-inner">
+      <div class="cta-box">
+        <h2>Every dollar keeps<br/><em>bikes on the street.</em></h2>
+        <p>Whether you donate time, bikes, or money — you're keeping a 20-year community institution alive and free for everyone.</p>
+        <div class="cta-row">
+          <a href="https://www.paypal.com/us/fundraiser/charity/2204283" target="_blank" rel="noopener" class="pill pill-f">Donate Now via PayPal</a>
+          <a href="faq.html" class="pill pill-g">Come Volunteer</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="ft">
+      <div>
+        <a href="index.html" class="ftlogo"><div class="ftlogo-d">B</div>Bicycle Kitchen</a>
+        <p class="fttag">Nonprofit community bike co-op. East Hollywood, LA. Volunteer-operated since 2002. 501(c)(3).</p>
+      </div>
+      <div class="ftnav">
+        <div class="ftcol"><h5>Site</h5><a href="index.html">Home</a><a href="contact.html">Donate &amp; Volunteer</a><a href="faq.html">FAQ</a></div>
+        <div class="ftcol"><h5>Contact</h5><a href="faq.html">Hours &amp; Location</a><a href="tel:3236622776">(323) 662-2776</a><a href="mailto:kitchen@bicyclekitchen.org">Email</a><a href="https://www.paypal.com/us/fundraiser/charity/2204283" target="_blank" rel="noopener">Donate via PayPal</a></div>
+        <div class="ftcol"><h5>Follow</h5><a href="https://www.instagram.com/bicicocina/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/bicyclekitchen/" target="_blank" rel="noopener">Facebook</a><a href="https://x.com/bicyclekitchen" target="_blank" rel="noopener">Twitter / X</a></div>
+      </div>
+    </div>
+    <div class="ftbot"><span>© 2026 Bicycle Kitchen LA · 501(c)(3)</span><a href="mailto:kitchen@bicyclekitchen.org">kitchen@bicyclekitchen.org</a></div>
+  </footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+var cdot=document.getElementById('cdot'),cring=document.getElementById('cring');
+var mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;cdot.style.left=mx+'px';cdot.style.top=my+'px';},{passive:true});
+(function rl(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;cring.style.left=rx+'px';cring.style.top=ry+'px';requestAnimationFrame(rl);})();
+document.querySelectorAll('a,button').forEach(function(el){
+  el.addEventListener('mouseenter',function(){cring.classList.add('h');});
+  el.addEventListener('mouseleave',function(){cring.classList.remove('h');});
+});
+window.addEventListener('scroll',function(){document.getElementById('nav').classList.toggle('sc',scrollY>60);},{passive:true});
+var hbg=document.getElementById('hbg'),mmenu=document.getElementById('mmenu');
+hbg.addEventListener('click',function(){var o=mmenu.classList.toggle('open');hbg.classList.toggle('open',o);document.body.style.overflow=o?'hidden':'';});
+mmenu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mmenu.classList.remove('open');hbg.classList.remove('open');document.body.style.overflow='';});});
+})();
+</script>
+</body>
+</html>

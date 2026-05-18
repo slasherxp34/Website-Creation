@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Visit — Bicycle Kitchen LA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+body{background:#F7F5F1;color:#111111;font-family:'Inter',sans-serif;overflow-x:hidden;cursor:none;}
+::-webkit-scrollbar{width:0;}
+
+.cdot{position:fixed;width:5px;height:5px;border-radius:50%;background:#E8601B;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);left:0;top:0;}
+.cring{position:fixed;width:32px;height:32px;border-radius:50%;border:1px solid rgba(232,96,27,.42);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);left:0;top:0;transition:width .18s,height .18s,border-color .18s;}
+.cring.h{width:50px;height:50px;border-color:#E8601B;}
+
+#nav{position:fixed;inset:0 0 auto;z-index:200;padding:1.8rem 0;transition:padding .3s,background .3s;}
+#nav.sc{padding:1.1rem 0;background:rgba(247,245,241,.92);backdrop-filter:blur(22px);border-bottom:1px solid rgba(17,17,17,.07);}
+.ni{max-width:1280px;margin:0 auto;padding:0 3rem;display:flex;align-items:center;}
+.nlogo{font-family:'Syne',sans-serif;font-size:.88rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:#111111;display:flex;align-items:center;gap:.52rem;}
+.nlogo-d{width:24px;height:24px;border-radius:50%;border:1.5px solid #E8601B;display:flex;align-items:center;justify-content:center;font-size:.62rem;color:#E8601B;font-weight:800;}
+.nlinks{display:flex;gap:2.2rem;margin:0 auto;}
+.nlinks a{font-size:.62rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;color:rgba(17,17,17,.32);transition:color .18s;}
+.nlinks a:hover,.nlinks a.active{color:#111111;}
+.nbtn{font-size:.62rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;text-decoration:none;color:#111111;padding:.48rem 1.1rem;border:1px solid rgba(17,17,17,.14);border-radius:30px;transition:all .18s;}
+.nbtn:hover{border-color:#E8601B;color:#E8601B;}
+.hbg{display:none;background:none;border:none;cursor:none;padding:.4rem;flex-direction:column;gap:5px;}
+.hbg span{display:block;width:20px;height:1.5px;background:#111111;transition:all .28s;}
+.hbg.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.hbg.open span:nth-child(2){opacity:0;}
+.hbg.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+.mmenu{display:none;position:fixed;inset:0;background:rgba(247,245,241,.98);z-index:190;flex-direction:column;align-items:center;justify-content:center;gap:2.2rem;}
+.mmenu.open{display:flex;}
+.mmenu a{font-family:'Syne',sans-serif;font-size:2rem;font-weight:700;text-decoration:none;color:rgba(17,17,17,.55);transition:color .18s;}
+.mmenu a:hover{color:#111111;}
+
+.page{position:relative;z-index:5;}
+
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 6vw 9vh;}
+.hero-eye{font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(232,96,27,.7);margin-bottom:1.3rem;display:flex;align-items:center;gap:.8rem;}
+.hero-eye::before{content:'';width:22px;height:1px;background:#E8601B;}
+.hero-h1{font-family:'Syne',sans-serif;font-size:clamp(4rem,8.5vw,9.5rem);font-weight:800;letter-spacing:-.045em;line-height:.88;margin-bottom:1.6rem;color:#111111;}
+.hero-h1 em{font-style:normal;color:#E8601B;}
+.hero-p{font-size:.85rem;line-height:1.85;color:rgba(17,17,17,.42);max-width:480px;margin-bottom:2.4rem;}
+
+.pill{display:inline-flex;align-items:center;padding:.68rem 1.55rem;border-radius:40px;font-size:.7rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;transition:all .2s;cursor:none;}
+.pill-f{background:#E8601B;color:#fff;}
+.pill-f:hover{background:#C04A10;transform:translateY(-2px);box-shadow:0 10px 26px rgba(232,96,27,.38);}
+.pill-g{border:1px solid rgba(17,17,17,.2);color:rgba(17,17,17,.7);}
+.pill-g:hover{border-color:#111111;color:#111111;transform:translateY(-2px);}
+.pill-row{display:flex;gap:.85rem;flex-wrap:wrap;}
+
+.sec{padding:6.5rem 6vw;border-top:1px solid rgba(17,17,17,.05);}
+.sec-inner{max-width:1280px;margin:0 auto;}
+.slbl{font-size:.56rem;letter-spacing:.28em;text-transform:uppercase;color:#E8601B;margin-bottom:1.4rem;display:block;}
+.sh{font-family:'Syne',sans-serif;font-size:clamp(1.9rem,3.8vw,3.4rem);font-weight:800;letter-spacing:-.04em;line-height:1;margin-bottom:.9rem;color:#111111;}
+.sh em{font-style:normal;color:#E8601B;}
+.sp{font-size:.88rem;line-height:1.88;color:rgba(17,17,17,.38);max-width:540px;margin-bottom:2.8rem;}
+
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;align-items:start;}
+.hours-card{background:rgba(255,255,255,.8);border:1px solid rgba(17,17,17,.06);border-radius:14px;overflow:hidden;}
+.hrow{display:flex;justify-content:space-between;align-items:baseline;padding:1rem 1.6rem;border-bottom:1px solid rgba(17,17,17,.05);}
+.hrow:last-child{border-bottom:none;}
+.hrow:hover{background:rgba(232,96,27,.04);}
+.hday{font-family:'Syne',sans-serif;font-size:.88rem;font-weight:700;color:#111111;}
+.htime{font-size:.8rem;color:rgba(17,17,17,.38);}
+.hclosed{color:rgba(17,17,17,.2)!important;}
+.hbadge{font-size:.48rem;font-weight:700;letter-spacing:.07em;padding:.12rem .45rem;border-radius:8px;background:rgba(232,96,27,.16);color:#E8601B;border:1px solid rgba(232,96,27,.28);margin-left:.38rem;}
+
+.info-stack{display:flex;flex-direction:column;gap:1.4rem;}
+.info-card{background:rgba(255,255,255,.8);border:1px solid rgba(17,17,17,.06);border-radius:14px;padding:2rem;}
+.info-card h3{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;margin-bottom:.7rem;color:#111111;}
+.info-card p,.info-card address{font-size:.8rem;line-height:1.8;color:rgba(17,17,17,.38);font-style:normal;}
+.info-card a{color:#E8601B;text-decoration:none;}
+.info-card a:hover{text-decoration:underline;}
+
+.map-wrap{border-radius:14px;overflow:hidden;border:1px solid rgba(17,17,17,.06);height:420px;}
+.map-wrap iframe{width:100%;height:100%;display:block;border:0;}
+
+.faq-list{display:flex;flex-direction:column;gap:1px;background:rgba(17,17,17,.05);border:1px solid rgba(17,17,17,.05);border-radius:14px;overflow:hidden;}
+.faq-item{background:rgba(255,255,255,.9);}
+.faq-q{width:100%;background:none;border:none;color:#111111;font-family:'Syne',sans-serif;font-size:.88rem;font-weight:700;text-align:left;padding:1.4rem 2rem;cursor:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:color .18s;}
+.faq-q:hover{color:#E8601B;}
+.faq-icon{font-size:1.1rem;color:rgba(232,96,27,.5);font-weight:300;flex-shrink:0;transition:transform .25s;}
+.faq-item.open .faq-icon{transform:rotate(45deg);color:#E8601B;}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+.faq-item.open .faq-a{max-height:300px;}
+.faq-a p{padding:.2rem 2rem 1.4rem;font-size:.8rem;line-height:1.8;color:rgba(17,17,17,.38);}
+.faq-a a{color:#E8601B;text-decoration:none;}
+
+.cta-box{background:rgba(232,96,27,.07);border:1px solid rgba(232,96,27,.18);border-radius:14px;padding:5rem;text-align:center;}
+.cta-box h2{font-family:'Syne',sans-serif;font-size:clamp(2rem,3.8vw,3.8rem);font-weight:800;letter-spacing:-.04em;margin-bottom:.9rem;color:#111111;}
+.cta-box h2 em{font-style:normal;color:#E8601B;}
+.cta-box p{font-size:.85rem;line-height:1.85;color:rgba(17,17,17,.38);max-width:420px;margin:0 auto 2.1rem;}
+.cta-row{display:flex;gap:.85rem;justify-content:center;flex-wrap:wrap;}
+
+footer{background:#111111;padding:4.5rem 6vw 3rem;border-top:1px solid rgba(255,255,255,.04);}
+.ft{display:flex;justify-content:space-between;align-items:flex-start;gap:3rem;flex-wrap:wrap;padding-bottom:3.5rem;border-bottom:1px solid rgba(255,255,255,.04);margin-bottom:1.8rem;}
+.ftlogo{font-family:'Syne',sans-serif;font-size:.85rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#F0EBE2;text-decoration:none;display:flex;align-items:center;gap:.48rem;margin-bottom:.6rem;}
+.ftlogo-d{width:22px;height:22px;border-radius:50%;border:1px solid #E8601B;display:flex;align-items:center;justify-content:center;font-size:.58rem;color:#E8601B;font-weight:800;}
+.fttag{font-size:.74rem;color:rgba(255,255,255,.2);line-height:1.7;max-width:260px;}
+.ftnav{display:flex;gap:3rem;}
+.ftcol h5{font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.18);margin-bottom:1rem;}
+.ftcol a{display:block;font-size:.76rem;color:rgba(255,255,255,.32);text-decoration:none;margin-bottom:.58rem;transition:color .15s;}
+.ftcol a:hover{color:#F0EBE2;}
+.ftbot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.ftbot span,.ftbot a{font-size:.62rem;color:rgba(255,255,255,.16);text-decoration:none;}
+
+@media(max-width:900px){
+  .visit-grid{grid-template-columns:1fr;}
+  .nlinks,.nbtn{display:none;}
+  .hbg{display:flex;}
+}
+@media(max-width:520px){
+  .cta-box{padding:3rem 1.5rem;}
+  .map-wrap{height:280px;}
+}
+</style>
+</head>
+<body>
+
+<div class="cdot" id="cdot"></div>
+<div class="cring" id="cring"></div>
+
+<nav id="nav">
+  <div class="ni">
+    <a href="index.html" class="nlogo"><div class="nlogo-d">B</div>Bicycle Kitchen</a>
+    <div class="nlinks">
+      <a href="programs.html">Programs</a>
+      <a href="visit.html" class="active">Visit</a>
+      <a href="contact.html">Donate</a>
+    </div>
+    <a href="visit.html" class="nbtn">Drop In</a>
+    <button class="hbg" id="hbg"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mmenu" id="mmenu">
+  <a href="programs.html">Programs</a>
+  <a href="visit.html">Visit</a>
+  <a href="contact.html">Donate</a>
+  <a href="visit.html" class="pill pill-f" style="margin-top:1rem;">Drop In</a>
+</div>
+
+<div class="page">
+
+  <div class="hero">
+    <div class="hero-eye">Hours &amp; Location</div>
+    <h1 class="hero-h1">COME IN.<br/><em>RIDE OUT.</em></h1>
+    <p class="hero-p">No appointment. Walk in with your bike during any open session and a volunteer mechanic will work alongside you. East Hollywood, Los Angeles.</p>
+    <div class="pill-row">
+      <a href="tel:3236622776" class="pill pill-f">(323) 662-2776</a>
+      <a href="mailto:kitchen@bicyclekitchen.org" class="pill pill-g">Email Us</a>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-inner">
+      <span class="slbl">Hours &amp; Contact</span>
+      <h2 class="sh">Find us at<br/><em>the Kitchen.</em></h2>
+      <div class="visit-grid">
+        <div class="hours-card">
+          <div class="hrow"><span class="hday">Monday</span><span class="htime hclosed">Closed</span></div>
+          <div class="hrow"><span class="hday">Tuesday</span><span class="htime">6:00 – 9:00 pm</span></div>
+          <div class="hrow"><span class="hday">Wednesday</span><span class="htime">6:00 – 9:00 pm</span></div>
+          <div class="hrow"><span class="hday">Thursday</span><span class="htime hclosed">Closed</span></div>
+          <div class="hrow"><span class="hday">Friday</span><span class="htime hclosed">Closed</span></div>
+          <div class="hrow"><span class="hday">Saturday</span><span class="htime">12:00 – 4:00 pm</span></div>
+          <div class="hrow"><span class="hday">Sunday</span><span class="htime">10:00 am – 1:00 pm</span></div>
+        </div>
+        <div class="info-stack">
+          <div class="info-card">
+            <h3>Address</h3>
+            <address>
+              4429 Fountain Ave<br/>
+              Los Angeles, CA 90029<br/>
+              East Hollywood
+            </address>
+          </div>
+          <div class="info-card">
+            <h3>Contact</h3>
+            <p>
+              <a href="tel:3236622776">(323) 662-2776</a><br/>
+              <a href="mailto:kitchen@bicyclekitchen.org">kitchen@bicyclekitchen.org</a>
+            </p>
+          </div>
+          <div class="info-card">
+            <h3>Suggested Donation</h3>
+            <p>$5–$10 per visit. Nobody is ever turned away for inability to donate. Walk in freely.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-inner">
+      <span class="slbl">Directions</span>
+      <h2 class="sh">4429 Fountain Ave,<br/><em>East Hollywood.</em></h2>
+      <p class="sp" style="margin-bottom:1.8rem;">Corner of Fountain and Virgil. Street parking available on Fountain Ave and surrounding blocks.</p>
+      <div class="map-wrap">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3303.8!2d-118.2900!3d34.0900!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c2c76b8f000001%3A0x1!2s4429+Fountain+Ave%2C+Los+Angeles%2C+CA+90029!5e0!3m2!1sen!2sus!4v1"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          title="Bicycle Kitchen location map"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-inner">
+      <span class="slbl">Common Questions</span>
+      <h2 class="sh">Before you<br/><em>come in.</em></h2>
+      <p class="sp">Everything you need to know for your first visit.</p>
+      <div class="faq-list" id="faq">
+        <div class="faq-item">
+          <button class="faq-q">Do I need any experience to come in? <span class="faq-icon">+</span></button>
+          <div class="faq-a"><p>None at all. We welcome complete beginners. Volunteer mechanics guide you through every repair — we teach as you wrench. You'll leave knowing how to do it yourself.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Do I need an appointment? <span class="faq-icon">+</span></button>
+          <div class="faq-a"><p>No appointment needed. Walk in any time during open hours with your bike and we'll get you set up at a stand. Busy nights may have a short wait — that's the only time.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">How much does it cost? <span class="faq-icon">+</span></button>
+          <div class="faq-a"><p>We ask for a suggested donation of $5–$10 per visit to help cover rent and supplies. Nobody is ever turned away for inability to donate — full stop.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">What if I need a part my bike doesn't have? <span class="faq-icon">+</span></button>
+          <div class="faq-a"><p>We have a donated parts bin with a huge selection of used components. Many repairs can be done with parts on hand. Some specialty parts you may need to source separately, but we'll tell you exactly what to look for.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">What is the Thursday session? <span class="faq-icon">+</span></button>
+          <div class="faq-a"><p>Thursday evenings are a dedicated space for femme, trans, women, and non-binary riders. The same hands-on drop-in repair format — just a more specific community. All other sessions are open to everyone.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Can I volunteer even if I don't know much about bikes? <span class="faq-icon">+</span></button>
+          <div class="faq-a"><p>Absolutely. We train new volunteers alongside participants. Just show up to any session and introduce yourself. Email <a href="mailto:kitchen@bicyclekitchen.org">kitchen@bicyclekitchen.org</a> if you want to connect beforehand.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-inner">
+      <div class="cta-box">
+        <h2>See you at<br/><em>the Kitchen.</em></h2>
+        <p>Just show up with your bike during open hours. No appointment, no experience, no problem.</p>
+        <div class="cta-row">
+          <a href="tel:3236622776" class="pill pill-f">(323) 662-2776</a>
+          <a href="contact.html" class="pill pill-g">Donate or Volunteer</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="ft">
+      <div>
+        <a href="index.html" class="ftlogo"><div class="ftlogo-d">B</div>Bicycle Kitchen</a>
+        <p class="fttag">Nonprofit community bike co-op. East Hollywood, LA. Volunteer-operated since 2002. 501(c)(3).</p>
+      </div>
+      <div class="ftnav">
+        <div class="ftcol"><h5>Programs</h5><a href="programs.html">Drop-In Repair</a><a href="programs.html">Youth Build-a-Bike</a><a href="programs.html">Workshops</a><a href="programs.html">Volunteer</a></div>
+        <div class="ftcol"><h5>Visit</h5><a href="visit.html">Hours &amp; Map</a><a href="contact.html">Donate</a><a href="tel:3236622776">(323) 662-2776</a><a href="mailto:kitchen@bicyclekitchen.org">Email</a></div>
+        <div class="ftcol"><h5>Follow</h5><a href="https://www.instagram.com/bicicocina/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/bicyclekitchen/" target="_blank" rel="noopener">Facebook</a><a href="https://x.com/bicyclekitchen" target="_blank" rel="noopener">Twitter / X</a></div>
+      </div>
+    </div>
+    <div class="ftbot"><span>© 2026 Bicycle Kitchen LA · 501(c)(3)</span><a href="mailto:kitchen@bicyclekitchen.org">kitchen@bicyclekitchen.org</a></div>
+  </footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+var cdot=document.getElementById('cdot'),cring=document.getElementById('cring');
+var mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;cdot.style.left=mx+'px';cdot.style.top=my+'px';},{passive:true});
+(function rl(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;cring.style.left=rx+'px';cring.style.top=ry+'px';requestAnimationFrame(rl);})();
+document.querySelectorAll('a,button').forEach(function(el){
+  el.addEventListener('mouseenter',function(){cring.classList.add('h');});
+  el.addEventListener('mouseleave',function(){cring.classList.remove('h');});
+});
+window.addEventListener('scroll',function(){document.getElementById('nav').classList.toggle('sc',scrollY>60);},{passive:true});
+var hbg=document.getElementById('hbg'),mmenu=document.getElementById('mmenu');
+hbg.addEventListener('click',function(){var o=mmenu.classList.toggle('open');hbg.classList.toggle('open',o);document.body.style.overflow=o?'hidden':'';});
+mmenu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mmenu.classList.remove('open');hbg.classList.remove('open');document.body.style.overflow='';});});
+document.querySelectorAll('.faq-item').forEach(function(item){
+  item.querySelector('.faq-q').addEventListener('click',function(){
+    var wasOpen=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(function(i){i.classList.remove('open');});
+    if(!wasOpen)item.classList.add('open');
+  });
+});
+})();
+</script>
+</body>
+</html>

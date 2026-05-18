@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Bicycle Kitchen LA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+body{background:#F7F5F1;color:#111111;font-family:'Inter',sans-serif;overflow-x:hidden;cursor:none;}
+::-webkit-scrollbar{width:0;}
+
+/* ── TITLE CARD (replaces loading screen) ── */
+#tc{position:fixed;inset:0;z-index:3000;background:#F7F5F1;display:flex;align-items:center;justify-content:center;animation:tcOut .6s 1.6s ease forwards;}
+@keyframes tcOut{to{opacity:0;pointer-events:none;}}
+.tc-inner{text-align:center;animation:tcIn .5s ease both;}
+@keyframes tcIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+.tc-logo{width:56px;height:56px;border-radius:50%;border:2px solid #E8601B;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:#E8601B;margin:0 auto 1.4rem;}
+.tc-name{font-family:'Syne',sans-serif;font-size:clamp(3.5rem,10vw,10rem);font-weight:800;letter-spacing:-.05em;line-height:.88;color:#111111;}
+.tc-name em{font-style:normal;color:#E8601B;}
+.tc-loc{font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(17,17,17,.38);margin-top:1.4rem;}
+
+/* ── CANVAS ── */
+#canvas-wrap{position:sticky;top:0;width:100%;height:100vh;overflow:hidden;}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;}
+
+/* ── CHAPTER OVERLAYS ── */
+#chs{position:absolute;inset:0;z-index:10;pointer-events:none;}
+.ch{position:absolute;inset:0;opacity:0;pointer-events:none;display:flex;}
+
+/* ch0 — hero */
+#ch0{flex-direction:column;justify-content:flex-end;padding:0 6vw 8vh;}
+.ch0-eye{font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(232,96,27,.8);margin-bottom:1.3rem;display:flex;align-items:center;gap:.8rem;}
+.ch0-eye::before{content:'';width:22px;height:1px;background:#E8601B;}
+.ch0-h1{font-family:'Syne',sans-serif;font-size:clamp(4rem,8.5vw,9.5rem);font-weight:800;letter-spacing:-.045em;line-height:.88;margin-bottom:1.6rem;color:#111111;}
+.ch0-h1 em{font-style:normal;color:#E8601B;}
+.ch0-p{font-size:.85rem;line-height:1.85;color:rgba(17,17,17,.48);max-width:360px;margin-bottom:2rem;}
+.ch0-btns{display:flex;gap:.85rem;flex-wrap:wrap;}
+
+/* ch1 — mission */
+#ch1{align-items:center;padding-left:7vw;}
+.ch1-inner{max-width:600px;}
+.ch-label{font-size:.56rem;letter-spacing:.3em;text-transform:uppercase;color:#E8601B;margin-bottom:2rem;display:block;}
+.ch1-q{font-family:'Syne',sans-serif;font-size:clamp(2rem,4.5vw,5rem);font-weight:700;line-height:1.06;letter-spacing:-.04em;font-style:italic;margin-bottom:1.5rem;color:#111111;}
+.ch1-q em{font-style:normal;color:#E8601B;}
+.ch1-p{font-size:.83rem;line-height:1.9;color:rgba(17,17,17,.48);max-width:420px;}
+
+/* ch2 — programs */
+#ch2{flex-direction:column;justify-content:center;padding:0 5vw;}
+.ch2-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2rem;flex-wrap:wrap;gap:.75rem;}
+.ch2-h{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3.8vw,3.8rem);font-weight:800;letter-spacing:-.04em;line-height:1;color:#111111;}
+.ch2-h em{font-style:normal;color:#E8601B;}
+.ch2-more{font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(17,17,17,.35);text-decoration:none;border-bottom:1px solid rgba(17,17,17,.15);padding-bottom:2px;transition:all .18s;pointer-events:all;cursor:none;}
+.ch2-more:hover{color:#111111;}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(17,17,17,.08);border:1px solid rgba(17,17,17,.08);border-radius:10px;overflow:hidden;}
+.pc{background:rgba(255,255,255,.88);backdrop-filter:blur(10px);padding:1.5rem 1.35rem;transition:background .2s;}
+.pc:hover{background:rgba(232,96,27,.08);}
+.pc-n{font-size:.52rem;letter-spacing:.14em;color:rgba(232,96,27,.6);margin-bottom:.55rem;}
+.pc-t{font-family:'Syne',sans-serif;font-size:.85rem;font-weight:700;margin-bottom:.45rem;color:#111111;}
+.pc-d{font-size:.7rem;line-height:1.65;color:rgba(17,17,17,.48);}
+.pc-tag{display:inline-block;margin-top:.7rem;padding:.15rem .55rem;border-radius:10px;border:1px solid rgba(232,96,27,.35);color:#E8601B;font-size:.56rem;font-weight:600;}
+
+/* ch3 — hours */
+#ch3{justify-content:flex-end;align-items:center;padding-right:6vw;}
+.ch3-inner{max-width:480px;width:100%;}
+.hrow{display:flex;justify-content:space-between;align-items:baseline;padding:.9rem 0;border-bottom:1px solid rgba(17,17,17,.08);}
+.hrow:last-of-type{border-bottom:none;}
+.hday{font-family:'Syne',sans-serif;font-size:.88rem;font-weight:700;letter-spacing:.03em;color:#111111;}
+.htime{font-size:.8rem;color:rgba(17,17,17,.45);}
+.hclosed{color:rgba(17,17,17,.2)!important;}
+.hbadge{font-size:.48rem;font-weight:700;letter-spacing:.07em;padding:.12rem .45rem;border-radius:8px;background:rgba(232,96,27,.12);color:#E8601B;border:1px solid rgba(232,96,27,.28);margin-left:.38rem;}
+.ch3-addr{margin-top:1.5rem;font-size:.7rem;color:rgba(17,17,17,.35);line-height:1.8;}
+.ch3-addr a{color:#E8601B;text-decoration:none;}
+
+/* ch4 — stats */
+#ch4{align-items:center;justify-content:center;}
+.sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(17,17,17,.08);border:1px solid rgba(17,17,17,.08);border-radius:14px;overflow:hidden;max-width:680px;width:88%;}
+.sc{background:rgba(255,255,255,.88);backdrop-filter:blur(10px);padding:2.2rem 1.8rem;transition:background .22s;}
+.sc:hover{background:rgba(232,96,27,.07);}
+.sc-lbl{font-size:.54rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(17,17,17,.38);margin-bottom:.6rem;}
+.sc-n{font-family:'Syne',sans-serif;font-size:clamp(2.2rem,4.5vw,4.2rem);font-weight:800;line-height:1;margin-bottom:.28rem;color:#111111;}
+.sc-d{font-size:.7rem;color:rgba(17,17,17,.38);line-height:1.5;}
+
+/* ch5 — cta */
+#ch5{flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+.ch5-lbl{font-size:.56rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(17,17,17,.35);margin-bottom:1.8rem;}
+.ch5-h{font-family:'Syne',sans-serif;font-size:clamp(4.5rem,10vw,11rem);font-weight:800;letter-spacing:-.05em;line-height:.86;margin-bottom:1.6rem;color:#111111;}
+.ch5-h em{font-style:normal;color:#E8601B;}
+.ch5-p{font-size:.83rem;line-height:1.9;color:rgba(17,17,17,.48);max-width:360px;margin:0 auto 2rem;}
+.ch5-btns{display:flex;gap:.85rem;justify-content:center;flex-wrap:wrap;}
+
+/* ── BUTTONS ── */
+.pill{display:inline-flex;align-items:center;padding:.68rem 1.55rem;border-radius:40px;font-size:.7rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;transition:all .2s;pointer-events:all;cursor:none;}
+.pill-f{background:#E8601B;color:#fff;}
+.pill-f:hover{background:#C04A10;transform:translateY(-2px);box-shadow:0 8px 22px rgba(232,96,27,.3);}
+.pill-g{border:1px solid rgba(17,17,17,.2);color:rgba(17,17,17,.7);}
+.pill-g:hover{border-color:#111111;color:#111111;transform:translateY(-2px);}
+
+/* ── SCROLL BAR ── */
+.sbar{position:fixed;right:1.8rem;top:50%;transform:translateY(-50%);z-index:100;display:flex;flex-direction:column;align-items:center;gap:.35rem;}
+.sbar-line{width:1px;height:96px;background:rgba(17,17,17,.1);position:relative;overflow:hidden;}
+.sbar-fill{position:absolute;top:0;width:100%;background:#E8601B;height:0%;}
+.sbar-num{font-size:.46rem;letter-spacing:.14em;color:rgba(17,17,17,.28);font-family:'Syne',sans-serif;margin-top:.35rem;}
+
+/* ── CURSOR ── */
+.cdot{position:fixed;width:5px;height:5px;border-radius:50%;background:#E8601B;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);left:0;top:0;}
+.cring{position:fixed;width:32px;height:32px;border-radius:50%;border:1px solid rgba(232,96,27,.5);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);left:0;top:0;transition:width .18s,height .18s,border-color .18s;}
+.cring.h{width:50px;height:50px;border-color:#E8601B;}
+
+/* ── NAV ── */
+#nav{position:fixed;inset:0 0 auto;z-index:200;padding:1.8rem 0;transition:padding .3s,background .3s;}
+#nav.sc{padding:1.1rem 0;background:rgba(247,245,241,.92);backdrop-filter:blur(22px);border-bottom:1px solid rgba(17,17,17,.07);}
+.ni{max-width:1280px;margin:0 auto;padding:0 3rem;display:flex;align-items:center;}
+.nlogo{font-family:'Syne',sans-serif;font-size:.88rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:#111111;display:flex;align-items:center;gap:.52rem;}
+.nlogo-d{width:24px;height:24px;border-radius:50%;border:1.5px solid #E8601B;display:flex;align-items:center;justify-content:center;font-size:.62rem;color:#E8601B;font-weight:800;}
+.nlinks{display:flex;gap:2.2rem;margin:0 auto;}
+.nlinks a{font-size:.62rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;color:rgba(17,17,17,.38);transition:color .18s;}
+.nlinks a:hover{color:#111111;}
+.nbtn{font-size:.62rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;text-decoration:none;color:#111111;padding:.48rem 1.1rem;border:1px solid rgba(17,17,17,.2);border-radius:30px;transition:all .18s;}
+.nbtn:hover{border-color:#E8601B;color:#E8601B;}
+.hbg{display:none;background:none;border:none;cursor:none;padding:.4rem;flex-direction:column;gap:5px;}
+.hbg span{display:block;width:20px;height:1.5px;background:#111111;transition:all .28s;}
+.hbg.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.hbg.open span:nth-child(2){opacity:0;}
+.hbg.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+.mmenu{display:none;position:fixed;inset:0;background:rgba(247,245,241,.98);z-index:190;flex-direction:column;align-items:center;justify-content:center;gap:2.2rem;}
+.mmenu.open{display:flex;}
+.mmenu a{font-family:'Syne',sans-serif;font-size:2rem;font-weight:700;text-decoration:none;color:rgba(17,17,17,.45);transition:color .18s;}
+.mmenu a:hover{color:#111111;}
+
+/* ── BELOW FOLD ── */
+.below{position:relative;z-index:5;background:#F7F5F1;}
+.sec{padding:6.5rem 6vw;border-top:1px solid rgba(17,17,17,.07);}
+.slbl{font-size:.56rem;letter-spacing:.28em;text-transform:uppercase;color:#E8601B;margin-bottom:1.4rem;display:block;}
+.sh{font-family:'Syne',sans-serif;font-size:clamp(1.9rem,3.8vw,3.4rem);font-weight:800;letter-spacing:-.04em;line-height:1;margin-bottom:.9rem;color:#111111;}
+.sh em{font-style:normal;color:#E8601B;}
+.sp{font-size:.88rem;line-height:1.88;color:rgba(17,17,17,.48);max-width:480px;margin-bottom:2.2rem;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;}
+.card{background:#fff;border:1px solid rgba(17,17,17,.08);border-radius:12px;padding:2.1rem;transition:border-color .2s,transform .2s;}
+.card:hover{border-color:#E8601B;transform:translateY(-3px);}
+.card h3{font-family:'Syne',sans-serif;font-size:.93rem;font-weight:700;margin-bottom:.58rem;color:#111111;}
+.card p{font-size:.78rem;line-height:1.75;color:rgba(17,17,17,.48);}
+.card .tag{display:inline-block;margin-top:.9rem;padding:.18rem .6rem;border-radius:10px;border:1px solid rgba(232,96,27,.32);color:#E8601B;font-size:.58rem;font-weight:600;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(17,17,17,.07);border:1px solid rgba(17,17,17,.07);border-radius:12px;overflow:hidden;}
+.g2>div{background:#fff;padding:2.4rem;}
+.g2 h3{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;margin-bottom:.65rem;color:#111111;}
+.g2 p{font-size:.8rem;line-height:1.8;color:rgba(17,17,17,.48);}
+.g2 a{color:#E8601B;text-decoration:none;}
+.cta-box{background:rgba(232,96,27,.06);border:1px solid rgba(232,96,27,.2);border-radius:14px;padding:5rem;text-align:center;}
+.cta-box h2{font-family:'Syne',sans-serif;font-size:clamp(2rem,3.8vw,3.8rem);font-weight:800;letter-spacing:-.04em;margin-bottom:.9rem;color:#111111;}
+.cta-box h2 em{font-style:normal;color:#E8601B;}
+.cta-box p{font-size:.85rem;line-height:1.85;color:rgba(17,17,17,.48);max-width:420px;margin:0 auto 2.1rem;}
+.cta-row{display:flex;gap:.85rem;justify-content:center;flex-wrap:wrap;}
+
+/* ── FOOTER ── */
+footer{background:#111111;padding:4.5rem 6vw 3rem;border-top:none;}
+.ft{display:flex;justify-content:space-between;align-items:flex-start;gap:3rem;flex-wrap:wrap;padding-bottom:3.5rem;border-bottom:1px solid rgba(255,255,255,.06);margin-bottom:1.8rem;}
+.ftlogo{font-family:'Syne',sans-serif;font-size:.85rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#F7F5F1;text-decoration:none;display:flex;align-items:center;gap:.48rem;margin-bottom:.6rem;}
+.ftlogo-d{width:22px;height:22px;border-radius:50%;border:1px solid #E8601B;display:flex;align-items:center;justify-content:center;font-size:.58rem;color:#E8601B;font-weight:800;}
+.fttag{font-size:.74rem;color:rgba(255,255,255,.22);line-height:1.7;max-width:260px;}
+.ftnav{display:flex;gap:3rem;}
+.ftcol h5{font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.18);margin-bottom:1rem;}
+.ftcol a{display:block;font-size:.76rem;color:rgba(255,255,255,.32);text-decoration:none;margin-bottom:.58rem;transition:color .15s;}
+.ftcol a:hover{color:#F7F5F1;}
+.ftbot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.ftbot span,.ftbot a{font-size:.62rem;color:rgba(255,255,255,.18);text-decoration:none;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .pgrid,.g3{grid-template-columns:1fr 1fr;}
+  .g2,.sgrid{grid-template-columns:1fr;}
+  .nlinks,.nbtn{display:none;}
+  .hbg{display:flex;}
+  #ch3{justify-content:flex-start;padding-left:5vw;}
+}
+@media(max-width:520px){
+  .pgrid,.g3,.sgrid{grid-template-columns:1fr;}
+  .cta-box{padding:3rem 1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- TITLE CARD -->
+<div id="tc">
+  <div class="tc-inner">
+    <div class="tc-logo">B</div>
+    <div class="tc-name">BICYCLE<br/><em>KITCHEN</em></div>
+    <div class="tc-loc">East Hollywood · Los Angeles</div>
+  </div>
+</div>
+
+<!-- CURSOR -->
+<div class="cdot" id="cdot"></div>
+<div class="cring" id="cring"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="ni">
+    <a href="index.html" class="nlogo"><div class="nlogo-d">B</div>Bicycle Kitchen</a>
+    <div class="nlinks">
+      <a href="contact.html">Donate</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+    <a href="faq.html" class="nbtn">Drop In</a>
+    <button class="hbg" id="hbg"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mmenu" id="mmenu">
+  <a href="contact.html">Donate</a>
+  <a href="faq.html">FAQ</a>
+  <a href="faq.html" class="pill pill-f" style="margin-top:1rem;">Drop In</a>
+</div>
+
+<!-- SCROLL BAR -->
+<div class="sbar"><div class="sbar-line"><div class="sbar-fill" id="sbfill"></div></div><div class="sbar-num" id="sbnum">01</div></div>
+
+<!-- STICKY CANVAS WRAP -->
+<div id="canvas-wrap">
+  <canvas id="gl"></canvas>
+  <div class="vignette"></div>
+
+
+  <!-- CHAPTER OVERLAYS -->
+  <div id="chs">
+    <div class="ch" id="ch0">
+      <div class="ch0-eye">East Hollywood · Est. 2002</div>
+      <h1 class="ch0-h1">BICYCLE<br/><em>KITCHEN</em></h1>
+      <p class="ch0-p">Los Angeles' community bike co-op. Drop in, learn to wrench, and build a relationship with your ride.</p>
+      <div class="ch0-btns">
+        <a href="faq.html" class="pill pill-f">Come In</a>
+        <a href="contact.html" class="pill pill-g">Donate</a>
+      </div>
+    </div>
+
+    <div class="ch" id="ch1">
+      <div class="ch1-inner">
+        <span class="ch-label">Our Mission</span>
+        <div class="ch1-q">"Everyone deserves<br/>to know how to fix<br/>their <em>own ride."</em></div>
+        <p class="ch1-p">100% volunteer-run nonprofit since 2002. We believe access to bicycle repair is a right — not a privilege. We teach, you wrench. No experience needed. Nobody ever turned away.</p>
+      </div>
+    </div>
+
+    <div class="ch" id="ch2">
+      <div style="width:100%;">
+        <div class="ch2-head">
+          <h2 class="ch2-h">What we <em>offer</em></h2>
+          <a href="faq.html" class="ch2-more">More info →</a>
+        </div>
+        <div class="pgrid">
+          <div class="pc"><div class="pc-n">01</div><div class="pc-t">Drop-In Repair</div><div class="pc-d">Mon–Wed, 6–9 pm. Bring your bike. We guide, you wrench.</div><div class="pc-tag">Free</div></div>
+          <div class="pc" style="background:rgba(232,96,27,.13)"><div class="pc-n">02</div><div class="pc-t">Youth Build-a-Bike</div><div class="pc-d">6 weeks, ages 12–18. Build a bike from scratch. Keep it.</div><div class="pc-tag">Ages 12–18</div></div>
+          <div class="pc"><div class="pc-n">03</div><div class="pc-t">Thu — Femme/Trans/NB</div><div class="pc-d">Dedicated session. Safe, focused space. Every Thursday.</div><div class="pc-tag">Thu 6–9 pm</div></div>
+          <div class="pc"><div class="pc-n">04</div><div class="pc-t">Saturday Open Shop</div><div class="pc-d">Weekend hours. Same hands-on help, Sat 12–3 pm.</div><div class="pc-tag">Sat 12–3</div></div>
+          <div class="pc"><div class="pc-n">05</div><div class="pc-t">Skill Workshops</div><div class="pc-d">Deep-dives on truing, brakes, drivetrain. Check IG for dates.</div><div class="pc-tag">Periodic</div></div>
+          <div class="pc"><div class="pc-n">06</div><div class="pc-t">Volunteer With Us</div><div class="pc-d">No experience needed. Just love for bikes and people.</div><div class="pc-tag">Always open</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ch" id="ch3">
+      <div class="ch3-inner">
+        <span class="ch-label">Open Hours</span>
+        <div class="hrow"><span class="hday">Monday</span><span class="htime hclosed">Closed</span></div>
+        <div class="hrow"><span class="hday">Tuesday</span><span class="htime">6:00 – 9:00 pm</span></div>
+        <div class="hrow"><span class="hday">Wednesday</span><span class="htime">6:00 – 9:00 pm</span></div>
+        <div class="hrow"><span class="hday">Thursday</span><span class="htime hclosed">Closed</span></div>
+        <div class="hrow"><span class="hday">Friday</span><span class="htime hclosed">Closed</span></div>
+        <div class="hrow"><span class="hday">Saturday</span><span class="htime">12:00 – 4:00 pm</span></div>
+        <div class="hrow"><span class="hday">Sunday</span><span class="htime">10:00 am – 1:00 pm</span></div>
+        <div class="ch3-addr">
+          <a href="tel:3236622776">(323) 662-2776</a> &nbsp;·&nbsp;
+          <a href="mailto:kitchen@bicyclekitchen.org">kitchen@bicyclekitchen.org</a><br/>
+          4429 Fountain Ave, Los Angeles CA 90029<br/>
+          Suggested donation $5–$10. Nobody turned away.
+        </div>
+      </div>
+    </div>
+
+    <div class="ch" id="ch4">
+      <div class="sgrid">
+        <div class="sc"><div class="sc-lbl">Years in East Hollywood</div><div class="sc-n">20+</div><div class="sc-d">Serving the community since 2002</div></div>
+        <div class="sc"><div class="sc-lbl">Bikes repaired every year</div><div class="sc-n">800+</div><div class="sc-d">Every kind of ride, every skill level</div></div>
+        <div class="sc"><div class="sc-lbl">Youth program graduates</div><div class="sc-n">200+</div><div class="sc-d">Ages 12–18, built their first bikes</div></div>
+        <div class="sc"><div class="sc-lbl">Cost to come in</div><div class="sc-n">$0</div><div class="sc-d">Suggested donation. No one refused.</div></div>
+      </div>
+    </div>
+
+    <div class="ch" id="ch5">
+      <div class="ch5-lbl">Get Rolling</div>
+      <h2 class="ch5-h">Come in.<br/><em>Ride out.</em></h2>
+      <p class="ch5-p">Drop in any open session. No appointment, no experience required. Bring your bike — we handle the rest.</p>
+      <div class="ch5-btns">
+        <a href="faq.html" class="pill pill-f">Plan Your Visit</a>
+        <a href="tel:3236622776" class="pill pill-g">(323) 662-2776</a>
+      </div>
+    </div>
+  </div>
+</div><!-- end canvas-wrap -->
+
+<!-- BELOW FOLD -->
+<div class="below">
+  <div class="sec">
+    <span class="slbl">About</span>
+    <h2 class="sh">Built on community,<br/><em>run by volunteers.</em></h2>
+    <p class="sp">A 501(c)(3) nonprofit where every session, every repair, and every youth program is powered by volunteers who believe bikes belong to everyone.</p>
+    <div class="g3">
+      <div class="card"><h3>100% Volunteer</h3><p>Every role — mechanic, greeter, youth mentor — is staffed by community volunteers. No experience? We'll train you.</p><span class="tag">Get Involved</span></div>
+      <div class="card"><h3>Youth Build-a-Bike</h3><p>Six weeks for riders 12–18. Start with a donated frame, finish with a road-ready bicycle and helmet — yours to keep.</p><span class="tag">Ages 12–18 · Free</span></div>
+      <div class="card"><h3>Inclusive by Design</h3><p>Thursday nights are a dedicated space for femme, trans, women, and non-binary riders. All other sessions are open to everyone.</p><span class="tag">Thu · 6–9 pm</span></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <span class="slbl">Support</span>
+    <h2 class="sh">Help keep LA<br/><em>rolling.</em></h2>
+    <p class="sp">We run on donated bikes, donated time, and community support.</p>
+    <div class="g2">
+      <div><h3>Donate Bikes &amp; Parts</h3><p>Used bikes, frames, wheels, tools — all accepted. Your old gear becomes a youth program build or a neighbor's repaired commuter. Drop off during any open session.</p></div>
+      <div><h3>Give Financially</h3><p>We're a 501(c)(3) — your donation is tax deductible. Cash donations cover rent and keep the youth program free. Email <a href="mailto:kitchen@bicyclekitchen.org">kitchen@bicyclekitchen.org</a> to give.</p></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="cta-box">
+      <h2>See you at<br/><em>the Kitchen.</em></h2>
+      <p>No appointment. No experience required. Show up with your bike during open hours.</p>
+      <div class="cta-row">
+        <a href="faq.html" class="pill pill-f">Hours &amp; FAQ</a>
+        <a href="contact.html" class="pill pill-g">Donate or Volunteer</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="ft">
+      <div>
+        <a href="index.html" class="ftlogo"><div class="ftlogo-d">B</div>Bicycle Kitchen</a>
+        <p class="fttag">Nonprofit community bike co-op. East Hollywood, LA. Volunteer-operated since 2002. 501(c)(3).</p>
+      </div>
+      <div class="ftnav">
+        <div class="ftcol"><h5>Site</h5><a href="index.html">Home</a><a href="contact.html">Donate &amp; Volunteer</a><a href="faq.html">FAQ</a></div>
+        <div class="ftcol"><h5>Contact</h5><a href="faq.html">Hours &amp; Location</a><a href="tel:3236622776">(323) 662-2776</a><a href="mailto:kitchen@bicyclekitchen.org">Email</a><a href="https://www.paypal.com/us/fundraiser/charity/2204283" target="_blank" rel="noopener">Donate via PayPal</a></div>
+        <div class="ftcol"><h5>Follow</h5><a href="https://www.instagram.com/bicicocina/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/bicyclekitchen/" target="_blank" rel="noopener">Facebook</a><a href="https://x.com/bicyclekitchen" target="_blank" rel="noopener">Twitter / X</a></div>
+      </div>
+    </div>
+    <div class="ftbot"><span>© 2026 Bicycle Kitchen LA · 501(c)(3)</span><a href="mailto:kitchen@bicyclekitchen.org">kitchen@bicyclekitchen.org</a></div>
+  </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+'use strict';
+
+/* ── CURSOR ── */
+var cdot=document.getElementById('cdot'),cring=document.getElementById('cring');
+var mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+document.addEventListener('mousemove',function(e){
+  mx=e.clientX;my=e.clientY;
+  cdot.style.left=mx+'px';cdot.style.top=my+'px';
+},{passive:true});
+(function rl(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;
+  cring.style.left=rx+'px';cring.style.top=ry+'px';
+  requestAnimationFrame(rl);
+})();
+document.querySelectorAll('a,button').forEach(function(el){
+  el.addEventListener('mouseenter',function(){cring.classList.add('h');});
+  el.addEventListener('mouseleave',function(){cring.classList.remove('h');});
+});
+
+/* ── NAV ── */
+window.addEventListener('scroll',function(){document.getElementById('nav').classList.toggle('sc',scrollY>60);},{passive:true});
+var hbg=document.getElementById('hbg'),mmenu=document.getElementById('mmenu');
+hbg.addEventListener('click',function(){var o=mmenu.classList.toggle('open');hbg.classList.toggle('open',o);document.body.style.overflow=o?'hidden':'';});
+mmenu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mmenu.classList.remove('open');hbg.classList.remove('open');document.body.style.overflow='';});});
+
+/* ── THREE.JS — 3D scene ── */
+var canvas=document.getElementById('gl');
+var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:false,alpha:false,powerPreference:'high-performance'});
+renderer.setPixelRatio(1);
+renderer.setSize(innerWidth,innerHeight);
+renderer.setClearColor(0xF7F5F1,1);
+
+var scene=new THREE.Scene();
+scene.fog=new THREE.FogExp2(0xF7F5F1,0.014);
+var camera=new THREE.PerspectiveCamera(52,innerWidth/innerHeight,0.1,300);
+camera.position.set(0,4.5,18);
+camera.lookAt(0,3,0);
+
+window.addEventListener('resize',function(){
+  camera.aspect=innerWidth/innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);
+});
+
+/* ── LIGHTS ── */
+scene.add(new THREE.AmbientLight(0xffffff,2.8));
+var keyLight=new THREE.DirectionalLight(0xffffff,1.6);
+keyLight.position.set(5,12,8);
+scene.add(keyLight);
+var fillLight=new THREE.DirectionalLight(0xFFDDCC,0.5);
+fillLight.position.set(-6,4,6);
+scene.add(fillLight);
+
+/* ── GROUND ── */
+var gndMesh=new THREE.Mesh(new THREE.PlaneGeometry(200,60),new THREE.MeshLambertMaterial({color:0xEEECE8}));
+gndMesh.rotation.x=-Math.PI/2;
+scene.add(gndMesh);
+
+/* ── GROUND SHADOW LINE ── */
+var glowLine=new THREE.Mesh(new THREE.PlaneGeometry(80,0.4),new THREE.MeshBasicMaterial({color:0xE8601B,transparent:true,opacity:.22}));
+glowLine.rotation.x=-Math.PI/2; glowLine.position.set(0,0.01,0);
+scene.add(glowLine);
+
+/* ═══════════════════════════════════════
+   3D BICYCLE — merged geometry, ~8 draw calls total
+═══════════════════════════════════════ */
+var WR=2.0;
+
+var frameMat=new THREE.MeshLambertMaterial({color:0xE8601B,emissive:0x000000,emissiveIntensity:0});
+var tireMat =new THREE.MeshLambertMaterial({color:0x1A1A1A,emissive:0x000000,emissiveIntensity:0});
+var hubMat  =new THREE.MeshLambertMaterial({color:0x333333,emissive:0x000000,emissiveIntensity:0});
+var crMat   =new THREE.MeshLambertMaterial({color:0xCC8800,emissive:0x000000,emissiveIntensity:0});
+var spokeMat=new THREE.LineBasicMaterial({color:0x555555,transparent:true,opacity:0.65});
+
+function V(x,y,z){return new THREE.Vector3(x,y,z);}
+
+// Merge multiple cylinder geometries into ONE mesh (1 draw call)
+function mergedCyls(pairs, mat){
+  var pos=[],nor=[],idx=[],vOff=0;
+  pairs.forEach(function(t){
+    var A=t[0],B=t[1],r=t[2];
+    var dir=new THREE.Vector3().subVectors(B,A);
+    var len=dir.length();
+    var geo=new THREE.CylinderGeometry(r,r,len,5,1);
+    var mid=new THREE.Vector3().lerpVectors(A,B,0.5);
+    var q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize());
+    var m4=new THREE.Matrix4().compose(mid,q,new THREE.Vector3(1,1,1));
+    var nm=new THREE.Matrix3().getNormalMatrix(m4);
+    var pa=geo.attributes.position.array;
+    var na=geo.attributes.normal.array;
+    var ia=geo.index.array;
+    for(var i=0;i<pa.length;i+=3){var v=new THREE.Vector3(pa[i],pa[i+1],pa[i+2]).applyMatrix4(m4);pos.push(v.x,v.y,v.z);}
+    for(var i=0;i<na.length;i+=3){var n=new THREE.Vector3(na[i],na[i+1],na[i+2]).applyMatrix3(nm).normalize();nor.push(n.x,n.y,n.z);}
+    for(var i=0;i<ia.length;i++)idx.push(ia[i]+vOff);
+    vOff+=pa.length/3;
+    geo.dispose();
+  });
+  var g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(pos),3));
+  g.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(nor),3));
+  g.setIndex(idx);
+  return new THREE.Mesh(g,mat);
+}
+
+// Wheel: torus + hub merged into 1 mesh + spokes as LineSegments = 2 draw calls per wheel
+function makeWheel(){
+  var g=new THREE.Group();
+  g.add(new THREE.Mesh(new THREE.TorusGeometry(WR,0.19,7,28),tireMat));
+  var hub=new THREE.Mesh(new THREE.CylinderGeometry(0.21,0.21,0.38,7),hubMat);
+  hub.rotation.x=Math.PI/2; g.add(hub);
+  var nSp=10,sv=[];
+  for(var i=0;i<nSp;i++){var a=(i/nSp)*Math.PI*2;sv.push(0,0,0,Math.cos(a)*(WR-0.22),Math.sin(a)*(WR-0.22),0);}
+  var sg=new THREE.BufferGeometry();
+  sg.setAttribute('position',new THREE.Float32BufferAttribute(sv,3));
+  g.add(new THREE.LineSegments(sg,spokeMat));
+  return g;
+}
+
+var rearAxle =V(0,   WR,      0);
+var frontAxle=V(5.4, WR,      0);
+var BB       =V(1.9, WR-0.08, 0);
+var seatTop  =V(1.6, WR+2.85, 0);
+var headTop  =V(5.05,WR+2.55, 0);
+var headBot  =V(4.88,WR+0.82, 0);
+var FR=0.088;
+
+var bikeGroup=new THREE.Group();
+
+// Wheels (2 draw calls each)
+var rearWheel=makeWheel(); rearWheel.position.copy(rearAxle);
+var frontWheel=makeWheel(); frontWheel.position.copy(frontAxle);
+bikeGroup.add(rearWheel,frontWheel);
+
+// Entire frame — 1 draw call
+bikeGroup.add(mergedCyls([
+  [BB,seatTop,FR],
+  [seatTop,headTop,FR],
+  [headTop,BB,FR],
+  [seatTop,rearAxle,FR*.8],
+  [BB,rearAxle,FR*.8],
+  [headBot,headTop,FR*.88],
+  [headBot,V(frontAxle.x,frontAxle.y, 0.22),FR*.7],
+  [headBot,V(frontAxle.x,frontAxle.y,-0.22),FR*.7],
+  [headTop,V(5.2,WR+2.72,0),FR*.82],
+  [V(5.02,WR+2.68,-0.68),V(5.02,WR+2.68,0.68),FR*.72],
+  [V(5.02,WR+2.68,-0.68),V(4.82,WR+2.44,-0.8),FR*.52],
+  [V(5.02,WR+2.68, 0.68),V(4.82,WR+2.44, 0.8),FR*.52],
+  [seatTop,V(1.6,WR+3.08,0),FR*.76],
+],frameMat));
+
+// Saddle + cranks — 1 draw call (hubMat)
+var sadL=V(1.22,WR+3.16,-0.5),sadR=V(1.22,WR+3.16,0.5),sadB=V(1.72,WR+3.10,0);
+var ckR=V(BB.x+0.55,BB.y,0.14),ckL=V(BB.x-0.55,BB.y,-0.14);
+bikeGroup.add(mergedCyls([
+  [sadL,sadR,FR*.62],[sadL,sadB,FR*.42],[sadR,sadB,FR*.42],
+  [BB,ckR,FR*.65],[BB,ckL,FR*.65],
+  [V(ckR.x,ckR.y,-0.2),V(ckR.x,ckR.y,0.2),FR*.56],
+  [V(ckL.x,ckL.y,-0.2),V(ckL.x,ckL.y,0.2),FR*.56],
+],hubMat));
+
+// Chainring — 1 draw call
+var cr=new THREE.Mesh(new THREE.TorusGeometry(0.56,0.055,6,20),crMat);
+cr.position.set(BB.x,BB.y,BB.z+0.12);
+bikeGroup.add(cr);
+
+bikeGroup.position.set(20,0,0);
+scene.add(bikeGroup);
+
+// Scroll X range
+var BX_START=20, BX_TRAV_IN=12, BX_TRAV_OUT=-19, BX_END=-25;
+
+/* ── GSAP SCROLL ── */
+gsap.registerPlugin(ScrollTrigger);
+var SP={p:0};
+gsap.to(SP,{p:1,ease:'none',
+  scrollTrigger:{trigger:'#canvas-wrap',start:'top top',end:'+=7000',pin:true,scrub:0.5,
+    onUpdate:function(self){SP.p=self.progress;}}
+});
+
+/* ── CHAPTERS ── */
+var chapters=[
+  {el:document.getElementById('ch0'),r:[0.10,0.15,0.22,0.28]},
+  {el:document.getElementById('ch1'),r:[0.26,0.31,0.40,0.46]},
+  {el:document.getElementById('ch2'),r:[0.43,0.48,0.57,0.63]},
+  {el:document.getElementById('ch3'),r:[0.60,0.65,0.73,0.79]},
+  {el:document.getElementById('ch4'),r:[0.76,0.81,0.88,0.93]},
+  {el:document.getElementById('ch5'),r:[0.90,0.94,1.00,1.00]}
+];
+var chNums=['01','02','03','04','05','06'];
+var sbfill=document.getElementById('sbfill'),sbnum=document.getElementById('sbnum');
+
+
+/* ── HELPERS ── */
+function clamp01(v){return Math.max(0,Math.min(1,v));}
+function lerp(a,b,t){return a+(b-a)*t;}
+function eio(t){return t<.5?2*t*t:-1+(4-2*t)*t;}
+function rangeFade(p,r){
+  if(p<r[0])return 0;
+  if(p<r[1])return clamp01((p-r[0])/(r[1]-r[0]));
+  if(p<r[2])return 1;
+  if(p<r[3])return clamp01(1-(p-r[2])/(r[3]-r[2]));
+  return 0;
+}
+
+/* ── RENDER LOOP — only draws when scroll progress changed ── */
+var ENTRY=0.13, EXIT_S=0.87;
+var lastP=-1;
+camera.position.set(0,4.5,18);
+camera.lookAt(0,WR+1,0);
+
+function tick(){
+  requestAnimationFrame(tick);
+  var p=SP.p;
+  // Skip render entirely if nothing moved
+  if(Math.abs(p-lastP)<0.00004) return;
+  lastP=p;
+
+  /* BIKE X */
+  var bikeX;
+  if(p<=ENTRY){
+    bikeX=lerp(BX_START,BX_TRAV_IN,eio(clamp01(p/ENTRY)));
+  } else if(p<=EXIT_S){
+    bikeX=lerp(BX_TRAV_IN,BX_TRAV_OUT,(p-ENTRY)/(EXIT_S-ENTRY));
+  } else {
+    bikeX=lerp(BX_TRAV_OUT,BX_END,eio(clamp01((p-EXIT_S)/(1-EXIT_S))));
+  }
+  bikeGroup.position.x=bikeX;
+  var wr=-bikeX/WR;
+  rearWheel.rotation.z=wr;
+  frontWheel.rotation.z=wr;
+
+  /* CHAPTERS */
+  var active=0;
+  chapters.forEach(function(ch,i){
+    var op=rangeFade(p,ch.r);
+    ch.el.style.opacity=op;
+    ch.el.style.pointerEvents=op>.05?'all':'none';
+    if(op>.4)active=i;
+  });
+  sbfill.style.height=(p*100)+'%';
+  sbnum.textContent=chNums[active];
+
+  renderer.render(scene,camera);
+}
+tick();
+
+})();
+</script>
+</body>
+</html>

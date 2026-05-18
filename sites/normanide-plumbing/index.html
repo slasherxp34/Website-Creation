@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Normandie Emergency Plumbers — Los Angeles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+<style>
+:root {
+  --accent: #1BA3CC;
+  --head: 'Syne', sans-serif;
+  --body: 'Inter', sans-serif;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+body { background: #041520; color: #fff; font-family: var(--body); overflow-x: hidden; cursor: none; }
+::-webkit-scrollbar { width: 0; }
+
+/* ── Backgrounds ─────────────────────────────────────────── */
+#beach-photo {
+  position: fixed; inset: 0; z-index: -1;
+  background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=2000&auto=format&fit=crop&q=85');
+  background-size: cover; background-position: center 55%;
+}
+#ocean-video {
+  position: fixed; inset: 0; z-index: 0;
+  width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transition: opacity 1.4s ease;
+  will-change: transform;
+}
+#ocean-video.ready { opacity: 1; }
+#beach-overlay {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(to bottom,
+    rgba(2,12,26,0.18) 0%,
+    rgba(2,12,26,0.05) 38%,
+    rgba(0,10,22,0.26) 65%,
+    rgba(0,5,16,0.68) 100%
+  );
+}
+#sun-glow {
+  position: fixed; z-index: 2; pointer-events: none;
+  width: 800px; height: 800px; border-radius: 50%;
+  top: -20%; right: 4%;
+  background: radial-gradient(circle,
+    rgba(255,228,80,0.28) 0%,
+    rgba(255,175,45,0.14) 32%,
+    rgba(255,110,25,0.06) 58%,
+    transparent 72%
+  );
+  filter: blur(32px);
+  will-change: transform;
+  transition: transform 0.35s ease-out;
+}
+.vignette {
+  position: fixed; inset: 0; z-index: 2; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 55%, transparent 36%, rgba(0,5,16,.38) 100%);
+}
+
+
+/* ── Cursor ───────────────────────────────────────────────── */
+.c-dot { position: fixed; left: 0; top: 0; width: 4px; height: 4px; background: var(--accent); border-radius: 50%; pointer-events: none; z-index: 10000; will-change: transform; }
+.c-frame { position: fixed; left: 0; top: 0; width: 26px; height: 26px; pointer-events: none; z-index: 9999; will-change: transform; transition: width .18s, height .18s; }
+.c-frame-tl, .c-frame-tr, .c-frame-bl, .c-frame-br { position: absolute; width: 8px; height: 8px; border-color: rgba(255,255,255,.5); border-style: solid; transition: width .18s, height .18s, border-color .18s, transform .18s; }
+.c-frame-tl { top: 0; left: 0; border-width: 1.5px 0 0 1.5px; }
+.c-frame-tr { top: 0; right: 0; border-width: 1.5px 1.5px 0 0; }
+.c-frame-bl { bottom: 0; left: 0; border-width: 0 0 1.5px 1.5px; }
+.c-frame-br { bottom: 0; right: 0; border-width: 0 1.5px 1.5px 0; }
+.c-frame.hover { width: 44px; height: 44px; }
+.c-frame.hover .c-frame-tl, .c-frame.hover .c-frame-tr,
+.c-frame.hover .c-frame-bl, .c-frame.hover .c-frame-br { width: 13px; height: 13px; border-color: #fff; }
+.c-frame.hover .c-frame-tl { transform: translate(-2px,-2px); }
+.c-frame.hover .c-frame-tr { transform: translate(2px,-2px); }
+.c-frame.hover .c-frame-bl { transform: translate(-2px,2px); }
+.c-frame.hover .c-frame-br { transform: translate(2px,2px); }
+
+/* ── Nav ──────────────────────────────────────────────────── */
+#nav { position: fixed; inset: 0 0 auto; z-index: 200; padding: 1.75rem 0; transition: padding .3s, background .3s; }
+#nav.scrolled { padding: 1.1rem 0; background: rgba(0,14,30,0.84); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,.08); }
+.nav-inner { max-width: 1180px; margin: 0 auto; padding: 0 2.5rem; display: flex; align-items: center; gap: 2rem; }
+.logo { font-family: var(--head); font-size: 1.2rem; font-weight: 800; color: #fff; text-decoration: none; letter-spacing: -.02em; flex-shrink: 0; display: flex; align-items: center; gap: .55rem; }
+.logo-mark { width: 28px; height: 28px; border-radius: 7px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 900; color: #fff; }
+.nav-links { display: flex; gap: 2.5rem; margin-left: auto; }
+.nav-links a { color: rgba(255,255,255,.5); text-decoration: none; font-size: .875rem; font-weight: 500; transition: color .18s; }
+.nav-links a:hover, .nav-links a.active { color: #fff; }
+.btn-nav { display: inline-flex; align-items: center; padding: .6rem 1.25rem; border-radius: 8px; font-size: .85rem; font-weight: 600; text-decoration: none; cursor: none; border: 1px solid rgba(255,255,255,.28); color: #fff; background: transparent; transition: all .18s; }
+.btn-nav:hover { background: var(--accent); border-color: var(--accent); }
+.hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: none; padding: 4px; }
+.hamburger span { display: block; width: 22px; height: 1.5px; background: #fff; transition: all .22s; }
+.hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+.mobile-menu { display: none; position: fixed; inset: 0; z-index: 190; background: rgba(0,10,24,.97); backdrop-filter: blur(24px); flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem; }
+.mobile-menu.open { display: flex; }
+.mobile-menu a { font-family: var(--head); font-size: 1.8rem; font-weight: 700; color: rgba(255,255,255,.5); text-decoration: none; transition: color .18s; }
+.mobile-menu a:hover { color: #fff; }
+
+/* ── Buttons ──────────────────────────────────────────────── */
+.btn { display: inline-flex; align-items: center; gap: .5rem; padding: .9rem 1.75rem; border-radius: 8px; font-family: var(--body); font-size: .9rem; font-weight: 600; text-decoration: none; transition: all .2s; cursor: none; border: none; white-space: nowrap; }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: #1488AB; transform: translateY(-1px); box-shadow: 0 8px 28px rgba(27,163,204,.4); }
+.btn-ghost { background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.28); backdrop-filter: blur(8px); }
+.btn-ghost:hover { background: rgba(255,255,255,.22); border-color: rgba(255,255,255,.42); }
+.btn-lg { padding: 1rem 2rem; font-size: .95rem; }
+
+/* ── Eye label ────────────────────────────────────────────── */
+.eye { display: inline-flex; align-items: center; gap: .65rem; font-size: .68rem; font-weight: 700; letter-spacing: .18em; color: rgba(255,255,255,.6); text-transform: uppercase; margin-bottom: 1.75rem; }
+.eye::before { content: ''; width: 22px; height: 1px; background: rgba(255,255,255,.32); }
+
+/* ── Scroll progress dots ─────────────────────────────────── */
+#scroll-progress { position: fixed; right: 2rem; top: 50%; transform: translateY(-50%); z-index: 100; display: flex; flex-direction: column; gap: .7rem; }
+.sp-dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,.22); transition: background .3s, transform .3s; cursor: none; }
+.sp-dot.active { background: rgba(255,255,255,.88); transform: scale(1.5); }
+
+/* ── Journey ──────────────────────────────────────────────── */
+#journey {
+  position: relative; z-index: 3;
+  width: 100%; height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.chapter {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  will-change: opacity;
+}
+.chapter.visible { pointer-events: auto; }
+.ch-inner { max-width: 860px; padding: 0 2.5rem; width: 100%; }
+
+/* Chapter 0 — Hero */
+#ch-hero h1 { font-family: var(--head); font-size: clamp(3.2rem, 7.5vw, 7rem); font-weight: 800; line-height: 1.0; letter-spacing: -.04em; margin-bottom: 1.5rem; color: #fff; text-shadow: 0 2px 32px rgba(0,0,0,.4); }
+#ch-hero h1 em { font-style: normal; color: #5CE0EE; }
+#ch-hero .sub { color: rgba(255,255,255,.78); font-size: 1.05rem; line-height: 1.8; max-width: 520px; margin-bottom: 2.5rem; }
+.hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+.scroll-hint { margin-top: 4rem; display: flex; align-items: center; gap: 1rem; font-size: .7rem; letter-spacing: .15em; text-transform: uppercase; color: rgba(255,255,255,.32); }
+.scroll-line { width: 36px; height: 1px; background: rgba(255,255,255,.28); animation: sla 1.8s ease-in-out infinite; }
+@keyframes sla { 0%,100%{opacity:.3;width:36px}50%{opacity:1;width:58px} }
+
+/* Chapter 1 — Stats */
+.stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 2rem; }
+.stat { display: flex; flex-direction: column; gap: .5rem; }
+.stat-n { font-family: var(--head); font-size: clamp(2.8rem,5vw,4.2rem); font-weight: 800; color: #fff; letter-spacing: -.04em; text-shadow: 0 2px 24px rgba(0,0,0,.35); }
+.stat-l { font-size: .8rem; color: rgba(255,255,255,.62); line-height: 1.55; }
+
+/* Chapter 2 — Services */
+.svc-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.2); border-radius: 14px; overflow: hidden; margin-bottom: 2rem; }
+.svc-card { background: rgba(255,255,255,.88); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); padding: 2.25rem; transition: background .2s; }
+.svc-card:hover { background: rgba(255,255,255,.97); }
+.svc-n { font-family: var(--head); font-size: .7rem; font-weight: 700; letter-spacing: .14em; color: rgba(27,163,204,.72); text-transform: uppercase; margin-bottom: 1rem; }
+.svc-title { font-family: var(--head); font-size: 1.05rem; font-weight: 700; margin-bottom: .6rem; color: #071825; }
+.svc-desc { font-size: .82rem; color: #3A6070; line-height: 1.6; }
+.view-all { font-size: .85rem; color: rgba(255,255,255,.7); text-decoration: none; display: inline-flex; align-items: center; gap: .5rem; transition: color .18s; }
+.view-all:hover { color: #fff; }
+
+/* Chapter 3 — Reviews */
+.rev-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+.rev-card { background: rgba(255,255,255,.88); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,.48); border-radius: 14px; padding: 2.25rem; display: flex; flex-direction: column; gap: 1.25rem; transition: background .2s; }
+.rev-card:hover { background: rgba(255,255,255,.97); }
+.rev-stars { color: #E8A000; font-size: .9rem; letter-spacing: .05em; }
+.rev-text { color: rgba(7,24,43,.75); font-size: .9rem; line-height: 1.75; flex: 1; }
+.reviewer { display: flex; align-items: center; gap: .9rem; margin-top: auto; }
+.av { width: 38px; height: 38px; border-radius: 50%; background: var(--accent); color: #fff; font-family: var(--head); font-size: .72rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.rev-name { font-size: .82rem; font-weight: 600; color: #071825; }
+.rev-role { font-size: .72rem; color: #3A6070; margin-top: .1rem; }
+
+/* Chapter 4 — CTA */
+#ch-cta .card-glass { background: rgba(255,255,255,.88); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,.5); border-radius: 18px; padding: 4rem; }
+#ch-cta h2 { font-family: var(--head); font-size: clamp(2.2rem,4.5vw,3.8rem); font-weight: 800; line-height: 1.1; letter-spacing: -.04em; margin-bottom: 1.5rem; color: #071825; }
+#ch-cta h2 em { font-style: normal; color: var(--accent); }
+#ch-cta .sub { color: #3A6070; font-size: 1rem; line-height: 1.8; max-width: 460px; margin-bottom: 2.5rem; }
+.cta-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+#ch-cta .btn-ghost { background: rgba(7,24,43,.08); color: #071825; border: 1px solid rgba(7,24,43,.2); }
+#ch-cta .btn-ghost:hover { background: rgba(7,24,43,.15); }
+
+/* ── Footer ───────────────────────────────────────────────── */
+footer { position: relative; z-index: 4; background: rgba(0,7,18,.94); backdrop-filter: blur(20px); padding: 4rem 0 3rem; border-top: 1px solid rgba(255,255,255,.07); }
+.footer-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 3rem; gap: 2rem; max-width: 1180px; margin-left: auto; margin-right: auto; padding: 0 2.5rem; }
+.footer-logo { font-family: var(--head); font-size: 1.15rem; font-weight: 800; color: #fff; text-decoration: none; display: flex; align-items: center; gap: .5rem; margin-bottom: .65rem; }
+.footer-logo-mark { width: 24px; height: 24px; border-radius: 6px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: .68rem; font-weight: 900; color: #fff; }
+.footer-tagline { color: rgba(255,255,255,.32); font-size: .82rem; line-height: 1.6; }
+.footer-links { display: flex; gap: 2.5rem; align-items: center; }
+.footer-links a { color: rgba(255,255,255,.28); text-decoration: none; font-size: .85rem; transition: color .18s; }
+.footer-links a:hover { color: #fff; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,.07); padding-top: 1.75rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; max-width: 1180px; margin: 0 auto; padding-left: 2.5rem; padding-right: 2.5rem; }
+.footer-bottom p, .footer-bottom a { color: rgba(255,255,255,.2); font-size: .75rem; text-decoration: none; transition: color .18s; }
+.footer-bottom a:hover { color: rgba(255,255,255,.65); }
+
+@media (max-width: 900px) {
+  .stats-grid { grid-template-columns: repeat(2,1fr); }
+  .svc-grid { grid-template-columns: repeat(2,1fr); }
+  .rev-grid { grid-template-columns: 1fr; }
+  .nav-links, .btn-nav { display: none; }
+  .hamburger { display: flex; margin-left: auto; }
+  .footer-row { flex-direction: column; }
+  .footer-links { flex-wrap: wrap; gap: 1.5rem; }
+  #ch-cta .card-glass { padding: 2.5rem 2rem; }
+  #sun-glow { width: 440px; height: 440px; }
+}
+@media (max-width: 600px) {
+  .svc-grid { grid-template-columns: 1fr; }
+  #ch-hero h1 { font-size: 2.4rem; }
+  #scroll-progress { display: none; }
+}
+</style>
+</head>
+<body>
+
+
+<!-- Waves video: autoplay loop — scroll drives transforms only, never seeks -->
+<video id="ocean-video" muted playsinline preload="auto">
+  <source src="https://videos.pexels.com/video-files/1093652/1093652-hd_1920_1080_30fps.mp4" type="video/mp4"/>
+  <source src="https://videos.pexels.com/video-files/1093652/1093652-uhd_2560_1440_30fps.mp4" type="video/mp4"/>
+</video>
+
+<!-- Fallback photo shown until video plays -->
+<div id="beach-photo"></div>
+<div id="beach-overlay"></div>
+<div id="sun-glow"></div>
+<div class="vignette"></div>
+
+<!-- Nav -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><div class="logo-mark">N</div>Normandie Plumbing</a>
+    <div class="nav-links">
+      <a href="how-it-works.html">How It Works</a>
+      <a href="services.html">Services</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <a href="tel:2133377719" class="btn-nav">Call Now</a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="how-it-works.html">How It Works</a>
+  <a href="services.html">Services</a>
+  <a href="contact.html">Contact</a>
+  <a href="tel:2133377719" class="btn btn-primary">(213) 337-7719</a>
+</div>
+
+<!-- Side progress dots -->
+<div id="scroll-progress">
+  <div class="sp-dot active" data-ch="0"></div>
+  <div class="sp-dot" data-ch="1"></div>
+  <div class="sp-dot" data-ch="2"></div>
+  <div class="sp-dot" data-ch="3"></div>
+  <div class="sp-dot" data-ch="4"></div>
+</div>
+
+<!-- Pinned scroll journey -->
+<div id="journey">
+
+  <div class="chapter" id="ch-hero">
+    <div class="ch-inner">
+      <h1>Normandie<br/><em>Emergency<br/>Plumbers.</em></h1>
+      <p class="sub">Los Angeles · Fast, affordable, around the clock.</p>
+      <div class="hero-btns">
+        <a href="tel:2133377719" class="btn btn-primary btn-lg">Call Now →</a>
+        <a href="services.html" class="btn btn-ghost btn-lg">Our Services</a>
+      </div>
+      <div class="scroll-hint"><div class="scroll-line"></div>Scroll to explore</div>
+    </div>
+  </div>
+
+  <div class="chapter" id="ch-stats">
+    <div class="ch-inner">
+      <div class="eye">Why choose us</div>
+      <div class="stats-grid">
+        <div class="stat"><div class="stat-n" id="s0">0</div><div class="stat-l">Jobs completed<br/>across Los Angeles</div></div>
+        <div class="stat"><div class="stat-n" id="s1">0 min</div><div class="stat-l">Average emergency<br/>response time</div></div>
+        <div class="stat"><div class="stat-n" id="s2">0★</div><div class="stat-l">Google rating<br/>(15 reviews)</div></div>
+        <div class="stat"><div class="stat-n" id="s3">0%</div><div class="stat-l">Customer satisfaction<br/>guaranteed</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chapter" id="ch-services">
+    <div class="ch-inner">
+      <div class="eye">What we fix</div>
+      <div class="svc-grid">
+        <div class="svc-card"><div class="svc-n">01</div><div class="svc-title">Drain Cleaning</div><div class="svc-desc">Fast clearing of stubborn clogs, slow drains, and backed-up lines in kitchens and bathrooms.</div></div>
+        <div class="svc-card"><div class="svc-n">02</div><div class="svc-title">Water Heater Repair</div><div class="svc-desc">Same-day diagnosis and repair for all water heater types — gas, electric, and tankless.</div></div>
+        <div class="svc-card"><div class="svc-n">03</div><div class="svc-title">Sewer Line Repair</div><div class="svc-desc">Complete sewer line inspection, cleaning, and repair with no delays and no hidden fees.</div></div>
+        <div class="svc-card"><div class="svc-n">04</div><div class="svc-title">Water Line Repair</div><div class="svc-desc">Emergency water line repair handled fast by a team that gets it right the first time.</div></div>
+        <div class="svc-card"><div class="svc-n">05</div><div class="svc-title">Faucet Installation</div><div class="svc-desc">Expert faucet repair, replacement, and installation for kitchens, bathrooms, and more.</div></div>
+        <div class="svc-card"><div class="svc-n">06</div><div class="svc-title">Toilet Installation</div><div class="svc-desc">Full toilet replacement, repair, and installation — done cleanly and efficiently every time.</div></div>
+      </div>
+      <a href="services.html" class="view-all">View all services →</a>
+    </div>
+  </div>
+
+  <div class="chapter" id="ch-reviews">
+    <div class="ch-inner">
+      <div class="eye">What clients say</div>
+      <div class="rev-grid">
+        <div class="rev-card">
+          <div class="rev-stars">★★★★★</div>
+          <p class="rev-text">"My water line repair was perfectly handled by Jessy and his team. They delivered affordable and impressive service with no delays. Couldn't have asked for better."</p>
+          <div class="reviewer"><div class="av">MR</div><div><div class="rev-name">Marcus R.</div><div class="rev-role">Los Angeles, CA</div></div></div>
+        </div>
+        <div class="rev-card">
+          <div class="rev-stars">★★★★★</div>
+          <p class="rev-text">"GREAT! The service was exceptional and my sewer line repair was handled perfectly. This company completed the job with no delays. A phenomenal experience from start to finish."</p>
+          <div class="reviewer"><div class="av">TL</div><div><div class="rev-name">Tamara L.</div><div class="rev-role">Los Angeles, CA</div></div></div>
+        </div>
+        <div class="rev-card">
+          <div class="rev-stars">★★★★★</div>
+          <p class="rev-text">"A piece of debris got stuck in my garbage disposal. The plumber removed the obstruction safely, tested the system, and now it runs perfectly."</p>
+          <div class="reviewer"><div class="av">DJ</div><div><div class="rev-name">Daniel J.</div><div class="rev-role">Los Angeles, CA</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chapter" id="ch-cta">
+    <div class="ch-inner">
+      <div class="card-glass">
+        <div class="eye" style="color:rgba(27,163,204,.8);">Get started</div>
+        <h2>Plumbing emergency?<br/><em>We're ready<br/>right now.</em></h2>
+        <p class="sub">Call us any time — open until 9 PM. Serving Los Angeles and nearby areas. Free estimates on most jobs.</p>
+        <div class="cta-btns">
+          <a href="tel:2133377719" class="btn btn-primary btn-lg">Call (213) 337-7719 →</a>
+          <a href="contact.html" class="btn btn-ghost btn-lg">Get directions</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /#journey -->
+
+<footer>
+  <div class="footer-row">
+    <div>
+      <a href="index.html" class="footer-logo"><div class="footer-logo-mark">N</div>Normandie Plumbing</a>
+      <p class="footer-tagline">Fast, affordable emergency plumbing.<br/>No delays. No surprises.</p>
+    </div>
+    <div class="footer-links">
+      <a href="how-it-works.html">How It Works</a>
+      <a href="services.html">Services</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Normandie Emergency Plumbers. All rights reserved.</p>
+    <a href="tel:2133377719">(213) 337-7719</a>
+  </div>
+</footer>
+
+<div class="c-dot" id="cdot"></div>
+<div class="c-frame" id="cframe">
+  <div class="c-frame-tl"></div><div class="c-frame-tr"></div>
+  <div class="c-frame-bl"></div><div class="c-frame-br"></div>
+</div>
+
+<script>
+(function() {
+
+/* ── Nav ── */
+window.addEventListener('scroll', function() {
+  document.getElementById('nav').classList.toggle('scrolled', scrollY > 60);
+}, {passive: true});
+(function() {
+  var btn = document.getElementById('hamburger'), menu = document.getElementById('mobile-menu');
+  btn.addEventListener('click', function() {
+    var o = menu.classList.toggle('open'); btn.classList.toggle('open', o);
+    document.body.style.overflow = o ? 'hidden' : '';
+  });
+  menu.querySelectorAll('a').forEach(function(a) {
+    a.addEventListener('click', function() {
+      menu.classList.remove('open'); btn.classList.remove('open'); document.body.style.overflow = '';
+    });
+  });
+})();
+
+/* ── Cursor ── */
+var dot = document.getElementById('cdot'), frame = document.getElementById('cframe');
+document.addEventListener('mousemove', function(e) {
+  var t = 'translate(calc(' + e.clientX + 'px - 50%),calc(' + e.clientY + 'px - 50%))';
+  dot.style.transform = t; frame.style.transform = t;
+}, {passive: true});
+document.querySelectorAll('a,button').forEach(function(el) {
+  el.addEventListener('mouseenter', function() { frame.classList.add('hover'); });
+  el.addEventListener('mouseleave', function() { frame.classList.remove('hover'); });
+});
+document.addEventListener('mouseleave', function() { dot.style.opacity = '0'; frame.style.opacity = '0'; });
+document.addEventListener('mouseenter', function() { dot.style.opacity = '1'; frame.style.opacity = '1'; });
+
+/* ── Sun glow mouse parallax ── */
+var sunGlow = document.getElementById('sun-glow');
+document.addEventListener('mousemove', function(e) {
+  var mx = (e.clientX / window.innerWidth  - 0.5) * 30;
+  var my = (e.clientY / window.innerHeight - 0.5) * 20;
+  sunGlow.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
+}, {passive: true});
+
+/* ── Video: scrub with scroll ── */
+var vid = document.getElementById('ocean-video');
+var beachPhoto = document.getElementById('beach-photo');
+var SCRUB_DURATION = 12;
+
+vid.addEventListener('loadeddata', function() {
+  vid.classList.add('ready');
+}, {once: true});
+
+/*
+ * Camera path — 5 keyframes, one per chapter.
+ * scale(1.15) gives ~108px overflow each side at 1440px wide, so ±7%
+ * translate is safe and crisp (video stays near-native resolution).
+ * Big tx swings create the "moving through a location" feel.
+ */
+var PATH = [
+  { tx:  0,  ty:  0 },   /* Hero     — centered, water level     */
+  { tx: -7,  ty: -4 },   /* Stats    — hard pan left, slight up   */
+  { tx:  7,  ty: -7 },   /* Services — hard pan right, higher     */
+  { tx: -5,  ty: -4 },   /* Reviews  — back left                  */
+  { tx:  0,  ty: -9 }    /* CTA      — centered, looking up       */
+];
+
+function applyCamera(p) {
+  var segs = PATH.length - 1;
+  var si   = Math.min(Math.floor(p * segs), segs - 1);
+  var t    = (p * segs) - si;
+  /* smoothstep between keyframes for natural decel/accel */
+  t        = t * t * (3 - 2 * t);
+  var A    = PATH[si], B = PATH[si + 1];
+  var tx   = A.tx + (B.tx - A.tx) * t;
+  var ty   = A.ty + (B.ty - A.ty) * t;
+  /* GPU-composited transform — always instant regardless of video seek */
+  vid.style.transform =
+    'scale(1.15) translateX(' + tx.toFixed(2) + '%) translateY(' + ty.toFixed(2) + '%)';
+  /* Beach photo moves at half speed → depth/parallax illusion */
+  beachPhoto.style.backgroundPosition =
+    (50 + tx * 0.5).toFixed(1) + '% ' +
+    (55 + ty * 0.4).toFixed(1) + '%';
+}
+
+/* ── Lerp scroll system (mort-fort style) ──────────────────────
+ * Raw scroll sets targetP immediately.
+ * lerpP chases it at 12 % per frame → smooth inertial feel
+ * with no GSAP scrub lag. Both video frame + camera transform
+ * are driven by lerpP every rAF, so everything is in sync.
+ * ─────────────────────────────────────────────────────────── */
+gsap.registerPlugin(ScrollTrigger);
+
+var targetP = 0;
+var lerpP   = 0;
+
+ScrollTrigger.create({
+  trigger: '#journey',
+  start: 'top top',
+  end: '+=5200',
+  pin: true,
+  onUpdate: function(self) {
+    targetP = self.progress; /* set immediately — zero GSAP scrub lag */
+  }
+});
+
+/* Chapter definitions */
+var chapters = [
+  {el: document.getElementById('ch-hero'),     range: [0,    0.02, 0.15, 0.22]},
+  {el: document.getElementById('ch-stats'),    range: [0.18, 0.25, 0.36, 0.42]},
+  {el: document.getElementById('ch-services'), range: [0.38, 0.45, 0.60, 0.66]},
+  {el: document.getElementById('ch-reviews'),  range: [0.62, 0.68, 0.78, 0.84]},
+  {el: document.getElementById('ch-cta'),      range: [0.80, 0.87, 1.00, 1.00]}
+];
+var dots = document.querySelectorAll('.sp-dot');
+chapters[0].el.style.opacity = '1';
+chapters[0].el.classList.add('visible');
+
+var statsTriggered = false;
+function animateStats() {
+  if (statsTriggered) return;
+  statsTriggered = true;
+  [
+    {el: document.getElementById('s0'), end: 500, suffix: '+'},
+    {el: document.getElementById('s1'), end: 60,  suffix: ' min'},
+    {el: document.getElementById('s2'), end: 5.0, suffix: '★', dec: true},
+    {el: document.getElementById('s3'), end: 100, suffix: '%'}
+  ].forEach(function(t) {
+    var elapsed = 0, dur = 1800, step = 16;
+    var ti = setInterval(function() {
+      elapsed += step;
+      var pct = Math.min(elapsed / dur, 1);
+      t.el.textContent = (t.dec ? (t.end * pct).toFixed(1) : Math.floor(t.end * pct)) + t.suffix;
+      if (pct >= 1) clearInterval(ti);
+    }, step);
+  });
+}
+
+function sStep(e0, e1, x) {
+  if (e1 <= e0) return x > e0 ? 1 : 0;
+  var v = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
+  return v * v * (3 - 2 * v);
+}
+
+/* ── Main rAF loop — lerp drives everything ── */
+function tick() {
+  requestAnimationFrame(tick);
+
+  lerpP += (targetP - lerpP) * 0.08;
+
+  applyCamera(lerpP);
+
+  if (vid.readyState >= 2) {
+    var st = lerpP * SCRUB_DURATION;
+    if (vid.fastSeek) vid.fastSeek(st);
+    else vid.currentTime = st;
+  }
+
+  /* Chapter cross-fades */
+  var p = lerpP;
+  var activeIdx = 0;
+  chapters.forEach(function(ch, idx) {
+    var r = ch.range, op;
+    if (idx === 0) {
+      if      (p <= r[2]) op = 1;
+      else if (p <  r[3]) op = 1 - sStep(r[2], r[3], p);
+      else                op = 0;
+    } else {
+      if      (p < r[0]) op = 0;
+      else if (p < r[1]) op = sStep(r[0], r[1], p);
+      else if (p < r[2]) op = 1;
+      else if (p < r[3]) op = 1 - sStep(r[2], r[3], p);
+      else                op = 0;
+    }
+    ch.el.style.opacity = op;
+    ch.el.classList.toggle('visible', op > 0.05);
+    if (op > 0.5) activeIdx = idx;
+  });
+
+  dots.forEach(function(d, i) { d.classList.toggle('active', i === activeIdx); });
+  if (p > 0.20 && p < 0.45) animateStats();
+}
+
+tick();
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Contact — Nexus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+  :root{--bg:#050810;--text:#E8EEF8;--muted:#6B7A94;--muted2:#2E3A52;--accent:#2B5EA7;--border:rgba(255,255,255,0.07);--border-hi:rgba(255,255,255,0.13);--head:'Syne',sans-serif;--body:'Inter',sans-serif;}
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.6;overflow-x:hidden;cursor:none;}
+  ::-webkit-scrollbar{width:0;}
+  #gl-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+  .vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 25%,rgba(5,8,16,.62) 100%);}
+  .c-dot{position:fixed;left:0;top:0;width:4px;height:4px;background:#7BA7D0;border-radius:50%;pointer-events:none;z-index:10000;will-change:transform;}
+  .c-frame{position:fixed;left:0;top:0;width:26px;height:26px;pointer-events:none;z-index:9999;will-change:transform;transition:width .18s,height .18s;}
+  .c-frame-tl,.c-frame-tr,.c-frame-bl,.c-frame-br{position:absolute;width:8px;height:8px;border-color:rgba(123,167,208,.6);border-style:solid;transition:width .18s,height .18s,border-color .18s,transform .18s;}
+  .c-frame-tl{top:0;left:0;border-width:1.5px 0 0 1.5px;}.c-frame-tr{top:0;right:0;border-width:1.5px 1.5px 0 0;}.c-frame-bl{bottom:0;left:0;border-width:0 0 1.5px 1.5px;}.c-frame-br{bottom:0;right:0;border-width:0 1.5px 1.5px 0;}
+  .c-frame.hover{width:44px;height:44px;}.c-frame.hover .c-frame-tl,.c-frame.hover .c-frame-tr,.c-frame.hover .c-frame-bl,.c-frame.hover .c-frame-br{width:13px;height:13px;border-color:rgba(123,167,208,1);}
+  .c-frame.hover .c-frame-tl{transform:translate(-2px,-2px);}.c-frame.hover .c-frame-tr{transform:translate(2px,-2px);}.c-frame.hover .c-frame-bl{transform:translate(-2px,2px);}.c-frame.hover .c-frame-br{transform:translate(2px,2px);}
+  .container{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:0 2.5rem;}
+  #nav{position:fixed;inset:0 0 auto;z-index:200;padding:1.75rem 0;transition:padding .3s,background .3s;}
+  #nav.scrolled{padding:1.1rem 0;background:rgba(5,8,16,.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+  .nav-inner{max-width:1180px;margin:0 auto;padding:0 2.5rem;display:flex;align-items:center;gap:2rem;}
+  .logo{font-family:var(--head);font-size:1.35rem;font-weight:800;color:var(--text);text-decoration:none;letter-spacing:-.02em;flex-shrink:0;display:flex;align-items:center;gap:.55rem;}
+  .logo-mark{width:28px;height:28px;border-radius:7px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:900;color:#fff;flex-shrink:0;}
+  .nav-links{display:flex;gap:2.5rem;margin-left:auto;}.nav-links a{color:rgba(232,238,248,.4);text-decoration:none;font-size:.875rem;font-weight:500;transition:color .18s;}.nav-links a:hover,.nav-links a.active{color:var(--text);}
+  .btn-nav{display:inline-flex;align-items:center;padding:.6rem 1.25rem;border-radius:8px;font-size:.85rem;font-weight:600;text-decoration:none;transition:all .18s;cursor:none;border:1px solid var(--border-hi);color:var(--text);background:transparent;}.btn-nav:hover{background:var(--accent);border-color:var(--accent);}
+  .hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:none;padding:4px;margin-left:auto;}.hamburger span{display:block;width:22px;height:1.5px;background:var(--text);transition:all .3s;border-radius:2px;}
+  .hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}.hamburger.open span:nth-child(2){opacity:0;}.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+  .mobile-menu{display:none;position:fixed;inset:0;background:rgba(5,8,16,.97);backdrop-filter:blur(20px);z-index:150;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;transform:translateX(100%);transition:transform .35s cubic-bezier(.77,0,.18,1);}
+  .mobile-menu.open{transform:translateX(0);}.mobile-menu a{color:var(--text);text-decoration:none;font-family:var(--head);font-size:2rem;font-weight:700;}
+  .page-hero{position:relative;z-index:2;padding:11rem 0 5rem;}
+  .eye{display:inline-flex;align-items:center;gap:.65rem;font-size:.68rem;font-weight:700;letter-spacing:.18em;color:rgba(123,167,208,.7);text-transform:uppercase;margin-bottom:1.75rem;}
+  .eye::before{content:'';width:22px;height:1px;background:rgba(123,167,208,.45);}
+  .page-hero h1{font-family:var(--head);font-size:clamp(2.6rem,5vw,4.2rem);font-weight:800;line-height:1.06;letter-spacing:-.04em;margin-bottom:1.25rem;max-width:700px;}
+  .page-hero h1 em{font-style:normal;color:#7BA7D0;}
+  .page-hero p{color:var(--muted);font-size:1.05rem;line-height:1.8;max-width:520px;}
+  .contact-section{position:relative;z-index:2;padding:2rem 0 10rem;}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start;}
+  .contact-col{display:flex;flex-direction:column;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+  .contact-card{background:rgba(8,12,24,0.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:2.75rem;transition:background .2s;}.contact-card:hover{background:rgba(43,94,167,.12);}
+  .cc-icon{font-size:1.6rem;margin-bottom:1rem;display:block;}
+  .contact-card h3{font-family:var(--head);font-size:1.1rem;font-weight:800;margin-bottom:.6rem;letter-spacing:-.02em;}
+  .contact-card p{color:var(--muted);font-size:.875rem;line-height:1.65;margin-bottom:1.5rem;}
+  .phone-big{display:block;font-family:var(--head);font-size:1.9rem;font-weight:800;letter-spacing:-.03em;color:#7BA7D0;text-decoration:none;margin-bottom:.75rem;transition:opacity .18s;}.phone-big:hover{opacity:.75;}
+  .phone-note{color:var(--muted2);font-size:.78rem;}
+  .info-card{background:rgba(8,12,24,0.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:2.5rem;transition:background .2s;}.info-card:hover{background:rgba(43,94,167,.1);}
+  .info-card h4{font-family:var(--head);font-size:.95rem;font-weight:700;margin-bottom:1rem;letter-spacing:-.01em;}
+  .expect-list{list-style:none;display:flex;flex-direction:column;gap:.75rem;}
+  .expect-list li{display:flex;align-items:flex-start;gap:.75rem;color:var(--muted);font-size:.875rem;line-height:1.55;}
+  .expect-list li::before{content:'';display:block;width:5px;height:5px;border-radius:50%;background:#7BA7D0;flex-shrink:0;margin-top:.45rem;opacity:.5;}
+  .expect-list li strong{color:var(--text);}
+  .info-divider{height:1px;background:var(--border);margin:.75rem 0;}
+  .info-note{color:var(--muted2);font-size:.8rem;margin-top:0;}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.75rem;border-radius:8px;font-family:var(--body);font-size:.9rem;font-weight:600;text-decoration:none;transition:all .2s;cursor:none;border:none;white-space:nowrap;}
+  .btn svg{width:15px;height:15px;transition:transform .18s;}.btn:hover svg{transform:translateX(3px);}
+  .btn-primary{background:var(--accent);color:#fff;width:100%;justify-content:center;}.btn-primary:hover{background:#234d8a;transform:translateY(-1px);box-shadow:0 8px 28px rgba(43,94,167,.4);}
+  footer{position:relative;z-index:2;background:#020406;padding:4rem 0 3rem;border-top:1px solid var(--border);}
+  .footer-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:3rem;gap:2rem;}
+  .footer-logo{font-family:var(--head);font-size:1.25rem;font-weight:800;color:#fff;text-decoration:none;display:flex;align-items:center;gap:.5rem;margin-bottom:.65rem;}
+  .footer-logo-mark{width:24px;height:24px;border-radius:6px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:900;color:#fff;flex-shrink:0;}
+  .footer-tagline{color:var(--muted2);font-size:.82rem;line-height:1.6;}
+  .footer-links{display:flex;gap:2.5rem;align-items:center;}.footer-links a{color:var(--muted2);text-decoration:none;font-size:.85rem;transition:color .18s;}.footer-links a:hover{color:var(--text);}
+  .footer-bottom{border-top:1px solid var(--border);padding-top:1.75rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+  .footer-bottom p,.footer-bottom a{color:var(--muted2);font-size:.75rem;text-decoration:none;transition:color .18s;}.footer-bottom a:hover{color:var(--muted);}
+  @media(max-width:860px){.nav-links,.btn-nav{display:none;}.hamburger{display:flex;}.mobile-menu{display:flex;}.contact-grid{grid-template-columns:1fr;}.footer-row{flex-direction:column;}.phone-big{font-size:1.5rem;}}
+  @media(max-width:640px){.container{padding:0 1.5rem;}.page-hero{padding:9rem 0 4rem;}}
+  </style>
+</head>
+<body>
+<canvas id="gl-canvas"></canvas><div class="vignette"></div>
+<div class="c-dot" id="cdot"></div><div class="c-frame" id="cframe"><div class="c-frame-tl"></div><div class="c-frame-tr"></div><div class="c-frame-bl"></div><div class="c-frame-br"></div></div>
+<nav id="nav"><div class="nav-inner">
+  <a href="index.html" class="logo"><div class="logo-mark">N</div>Nexus</a>
+  <div class="nav-links"><a href="how-it-works.html">How It Works</a><a href="services.html">Services</a><a href="contact.html" class="active">Contact</a></div>
+  <a href="contact.html" class="btn-nav">Book a Call</a>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</div></nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="how-it-works.html">How It Works</a><a href="services.html">Services</a><a href="contact.html">Contact</a>
+  <a href="contact.html" class="btn btn-primary" style="border-radius:8px;">Book a Call</a>
+</div>
+<div class="container"><div class="page-hero">
+  <div class="eye">Let's Talk</div>
+  <h1>Start with a<br/><em>30-minute call.</em></h1>
+  <p>No pitch deck. No pressure. Just a real conversation about what's slowing your team down and what we can build to fix it.</p>
+</div></div>
+<section class="contact-section"><div class="container"><div class="contact-grid">
+  <div class="contact-col">
+    <div class="contact-card"><span class="cc-icon">📞</span><h3>Call Us Directly</h3><p>Prefer to just pick up the phone? Call us any time during business hours. No assistant, no voicemail maze.</p><a href="tel:3109550456" class="phone-big">(310) 955-0456</a><div class="phone-note">Monday–Friday &nbsp;·&nbsp; 9am–6pm PT</div></div>
+    <div class="contact-card"><span class="cc-icon">📅</span><h3>Book a Discovery Call</h3><p>Schedule a free 30-minute Zoom call. Pick a time that works for you and we'll come prepared with questions specific to your industry.</p><a href="https://calendly.com/automationyt834/30min" target="_blank" rel="noopener" class="btn btn-primary">Schedule on Calendly <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg></a></div>
+    <div class="contact-card"><span class="cc-icon">💳</span><h3>Pay an Invoice</h3><p>Already working with us? Pay your project deposit or invoice securely via Stripe. Takes 60 seconds.</p><a href="pay.html" class="btn btn-primary">Pay Invoice <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></a></div>
+  </div>
+  <div class="contact-col">
+    <div class="info-card"><h4>What happens on the call</h4><ul class="expect-list"><li><strong>We learn your business.</strong> You walk us through your team, your tools, and where you lose the most time.</li><li><strong>We identify automation opportunities.</strong> We map the 2–3 workflows that, if automated, would have the biggest immediate impact.</li><li><strong>We tell you what we'd build.</strong> No vague promises — specific systems, specific outcomes.</li><li><strong>You decide if you want to proceed.</strong> No pressure, no follow-up campaign if you say no.</li></ul></div>
+    <div class="info-card"><h4>What to prepare</h4><ul class="expect-list"><li>Think about which tasks your team repeats most — daily, weekly, monthly.</li><li>Know roughly which tools you use (CRM, spreadsheets, email, financial software).</li><li>That's it. We handle the rest.</li></ul><div class="info-divider"></div><p class="info-note">Most clients identify 3–5 automation opportunities in the first call alone.</p></div>
+    <div class="info-card"><h4>Typical timeline after the call</h4><ul class="expect-list"><li><strong>Day 1–2:</strong> Automation blueprint delivered</li><li><strong>Day 1–7:</strong> Build begins after your approval</li><li><strong>Week 1–2:</strong> Automation delivered and live</li><li><strong>Day 30–60:</strong> Most clients hit positive ROI</li></ul></div>
+  </div>
+</div></div></section>
+<footer><div class="container">
+  <div class="footer-row"><div><a href="index.html" class="footer-logo"><div class="footer-logo-mark">N</div>Nexus</a><p class="footer-tagline">We automate the work.<br/>You scale the business.</p></div><div class="footer-links"><a href="how-it-works.html">How It Works</a><a href="services.html">Services</a><a href="contact.html">Contact</a></div></div>
+  <div class="footer-bottom"><p>© 2025 Nexus. All rights reserved.</p><a href="tel:3109550456">(310) 955-0456</a></div>
+</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script>
+(function(){
+'use strict';
+var lenis=new Lenis({lerp:0.08,smoothWheel:true});
+var camAngleTarget=0;
+lenis.on('scroll',function(e){var maxS=Math.max(document.body.scrollHeight-window.innerHeight,1);camAngleTarget=(e.scroll/maxS)*Math.PI;});
+function raf(time){lenis.raf(time);requestAnimationFrame(raf);}requestAnimationFrame(raf);
+var W=window.innerWidth,H=window.innerHeight;
+var canvas=document.getElementById('gl-canvas');
+var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(W,H);renderer.setClearColor(0x00080F,1);
+var scene=new THREE.Scene();scene.fog=new THREE.Fog(0x000C1A,150,520);
+var camera=new THREE.PerspectiveCamera(52,W/H,0.1,1000);
+function makeStars(count,spread,size,opacity,col){var pos=new Float32Array(count*3);for(var i=0;i<count;i++){var t=Math.random()*Math.PI*2,p=Math.acos(2*Math.random()-1),r=spread*(0.7+Math.random()*0.3);pos[i*3]=r*Math.sin(p)*Math.cos(t);pos[i*3+1]=r*Math.sin(p)*Math.sin(t);pos[i*3+2]=r*Math.cos(p);}var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));return new THREE.Points(g,new THREE.PointsMaterial({color:col,size:size,transparent:true,opacity:opacity,sizeAttenuation:true}));}
+scene.add(makeStars(5000,480,0.36,0.6,0xBBCCFF));scene.add(makeStars(220,300,1.0,0.85,0xFFFFFF));
+var moon=new THREE.Mesh(new THREE.SphereGeometry(28,32,32),new THREE.MeshStandardMaterial({color:0xB8C4D0,emissive:0x445566,emissiveIntensity:0.28,roughness:0.88,metalness:0.04}));
+moon.position.set(-160,110,-420);scene.add(moon);
+moon.add(new THREE.Mesh(new THREE.SphereGeometry(36,16,16),new THREE.MeshBasicMaterial({color:0x667799,transparent:true,opacity:0.06,side:THREE.BackSide})));
+var oceanGeo=new THREE.PlaneGeometry(700,700,72,72);
+var ocean=new THREE.Mesh(oceanGeo,new THREE.MeshStandardMaterial({color:0x00243A,emissive:0x001122,emissiveIntensity:0.35,roughness:0.06,metalness:0.72,transparent:true,opacity:0.96}));
+ocean.rotation.x=-Math.PI/2;ocean.position.y=-10;scene.add(ocean);var oceanPos=oceanGeo.attributes.position;
+var ringBaseColors=[0x00CCFF,0x0088FF,0x00FFCC,0x4466FF,0x00DDFF,0x0099FF,0x22EEBB,0x3377FF];
+var rings=[],ringData=[{x:-28,y:9,z:-55,r:5.2,ox:0.3,oz:0.1},{x:48,y:14,z:-85,r:4.1,ox:-0.2,oz:0.4},{x:-58,y:7,z:-38,r:3.8,ox:0.5,oz:-0.1},{x:22,y:16,z:-115,r:6.0,ox:-0.1,oz:0.2},{x:-12,y:10,z:-28,r:3.2,ox:0.4,oz:0.3},{x:68,y:8,z:-48,r:4.5,ox:0.0,oz:-0.3},{x:-48,y:12,z:-95,r:5.5,ox:-0.3,oz:0.1},{x:32,y:6,z:-18,r:2.8,ox:0.2,oz:0.5}];
+for(var ri=0;ri<ringData.length;ri++){var rd=ringData[ri];var rMat=new THREE.MeshStandardMaterial({color:ringBaseColors[ri%8],emissive:ringBaseColors[ri%8],emissiveIntensity:1.4,transparent:true,opacity:0.65,roughness:0.0,metalness:0.0});var ring=new THREE.Mesh(new THREE.TorusGeometry(rd.r,0.1,8,40),rMat);ring.position.set(rd.x,rd.y,rd.z);ring.rotation.set(rd.ox,ri*0.8,rd.oz);ring.userData.baseY=rd.y;ring.userData.fo=ri*0.8;ring.userData.ss=0.006+ri*0.001;scene.add(ring);rings.push(ring);ring.add(new THREE.Mesh(new THREE.TorusGeometry(rd.r*0.55,0.06,6,32),rMat.clone()));}
+var shimmerL=new THREE.PointLight(0x005588,3.5,80);shimmerL.position.set(-20,2,-60);scene.add(shimmerL);
+scene.add(new THREE.AmbientLight(0x040C18,0.7));var moonLight=new THREE.DirectionalLight(0x8899BB,1.4);moonLight.position.set(-2,3,-6);scene.add(moonLight);var blueRim=new THREE.PointLight(0x0044AA,1.8,200);blueRim.position.set(30,40,-80);scene.add(blueRim);
+var camRadius=80,camHeight=16,camAngle=0;
+var clock=new THREE.Clock();
+(function tick(){requestAnimationFrame(tick);var t=clock.getElapsedTime();
+camAngle+=(camAngleTarget-camAngle)*0.032;
+camera.position.x=Math.sin(camAngle)*camRadius;camera.position.z=Math.cos(camAngle)*camRadius;camera.position.y=camHeight+Math.sin(t*0.09)*0.7;camera.lookAt(0,-2,0);
+for(var i=0;i<oceanPos.count;i++){var wx=oceanPos.getX(i),wy=oceanPos.getY(i);oceanPos.setZ(i,Math.sin(wx*0.042+t*0.85)*1.7+Math.sin(wy*0.058+t*0.65)*1.2+Math.sin((wx+wy)*0.028+t*1.2)*0.8+Math.sin(wx*0.09-t*1.1)*0.4);}
+oceanPos.needsUpdate=true;oceanGeo.computeVertexNormals();
+for(var ri=0;ri<rings.length;ri++){rings[ri].position.y=rings[ri].userData.baseY+Math.sin(t*0.55+rings[ri].userData.fo)*1.1;rings[ri].rotation.y+=rings[ri].userData.ss;rings[ri].material.emissiveIntensity=1.2+Math.sin(t*1.2+rings[ri].userData.fo)*0.4;}
+shimmerL.position.x=-20+Math.sin(t*0.22)*18;shimmerL.position.z=-60+Math.cos(t*0.18)*12;shimmerL.intensity=3+Math.sin(t*0.7)*1.2;
+renderer.render(scene,camera);})();
+window.addEventListener('resize',function(){W=window.innerWidth;H=window.innerHeight;camera.aspect=W/H;camera.updateProjectionMatrix();renderer.setSize(W,H);});
+var dot=document.getElementById('cdot'),frame=document.getElementById('cframe');
+document.addEventListener('mousemove',function(e){var t='translate(calc('+e.clientX+'px - 50%),calc('+e.clientY+'px - 50%))';dot.style.transform=t;frame.style.transform=t;},{passive:true});
+document.querySelectorAll('a,button').forEach(function(el){el.addEventListener('mouseenter',function(){frame.classList.add('hover');});el.addEventListener('mouseleave',function(){frame.classList.remove('hover');});});
+document.addEventListener('mouseleave',function(){dot.style.opacity='0';frame.style.opacity='0';});
+document.addEventListener('mouseenter',function(){dot.style.opacity='1';frame.style.opacity='1';});
+window.addEventListener('scroll',function(){document.getElementById('nav').classList.toggle('scrolled',scrollY>60);},{passive:true});
+(function(){var btn=document.getElementById('hamburger'),menu=document.getElementById('mobile-menu');btn.addEventListener('click',function(){var o=menu.classList.toggle('open');btn.classList.toggle('open',o);document.body.style.overflow=o?'hidden':'';});menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('open');btn.classList.remove('open');document.body.style.overflow='';});});})();
+})();
+</script>
+</body>
+</html>
