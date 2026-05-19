@@ -42,9 +42,12 @@ cd ~/talk-with-claude
 npm install
 
 # 4. Create .env
+# IMPORTANT: replace the two REPLACE_ME values below with your own.
+#   - TELEGRAM_BOT_TOKEN: get from @BotFather in Telegram (`/newbot` or `/token`).
+#   - ALLOWED_CHAT_ID:    your numeric Telegram chat id (so only you can talk to the bot).
 cat > ~/talk-with-claude/.env <<EOF
-TELEGRAM_BOT_TOKEN=8581607134:AAF_zUgHtZhj9t1mdCZje-jd3bCI0KPItzA
-ALLOWED_CHAT_ID=8645254106
+TELEGRAM_BOT_TOKEN=REPLACE_ME_WITH_YOUR_BOT_TOKEN
+ALLOWED_CHAT_ID=REPLACE_ME_WITH_YOUR_CHAT_ID
 NEXUS_DIR=$HOME/Desktop/Coding Projects/Nexus
 DEFAULT_WORK_DIR=$HOME/Desktop/Coding Projects/Nexus
 CLAUDE_BIN=$CLAUDE_PATH
